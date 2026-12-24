@@ -1,0 +1,57 @@
+{
+  "id": "shire-light",
+  "label": "The Shire",
+  "mode": "light",
+  "seeds": {
+    "background": "#f7f4ec",
+    "foreground": "#1f291e",
+    "primary": "#2d6a3e",
+    "primaryForeground": "#f9f7f2",
+    "codeForeground": "#7a4a0c",
+    "sidebar": "#efebe0",
+    "card": "#f2eee4",
+    "homeGlow": "#78b85a26",
+    "border": "#3c4a351f",
+    "cardBorder": "#3c4a3529",
+    "link": "#1a5d8f",
+    "success": "#236b3b",
+    "warning": "#995c00",
+    "error": "#b8322a",
+    "sidebarStrong": "#e6e0d2",
+    "cardStrong": "#ebe6d9",
+    "borderStrong": "#2f3d2945",
+    "cardBorderStrong": "#2f3d2954"
+  },
+  "syntax": {
+    "comment": "#5e6b58",
+    "punctuation": "#556150",
+    "property": "#1a5d8f",
+    "deleted": "#b8322a",
+    "inserted": "#236b3b",
+    "tag": "#2d6a3e",
+    "constant": "#8c4f0a",
+    "number": "#995c00",
+    "string": "#2b6b3f",
+    "attrName": "#7a4a0c",
+    "builtin": "#1d6473",
+    "operator": "#6e4b2a",
+    "variable": "#1f291e",
+    "attrValue": "#2b6b3f",
+    "keyword": "#6e3c85",
+    "function": "#1f5a8a",
+    "className": "#7a4a0c",
+    "regex": "#a13558"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/shire-light-home.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/shire-light-chat.svg",
+      "rendering": "auto",
+      "opacity": 0.28
+    }
+  }
+}
