@@ -330,7 +330,7 @@ def build_firework(fx: int, fy: int, top_y: int, delay_s: float, c1: str, c2: st
           </g>
         </g>
         <!-- Sky burst of curved spark trails -->
-        <g transform="translate({fx + 10},{top_y})">
+        <g transform="translate({fx - 8},{top_y})">
           <g class="fw-burst" style="animation-delay:{delay_s:.1f}s">
             <circle cx="0" cy="0" r="28" fill="url(#fwGlow)" filter="url(#blurGlow)"/>
             <g filter="url(#blurTight)">
@@ -351,11 +351,11 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
     hearth_xml = build_hearth_windows() if is_dark else ""
     butterflies_xml = "" if is_dark else build_butterflies()
 
-    # Two rare stray fireworks popping off from Gandalf's cart behind the hill crest
-    # Cycle is 90s; firework 1 launches at ~18% (cart near x=505, hill crest y=306)
-    # Firework 2 launches at ~66% (cart near x=815, hill crest y=334)
-    fw1 = build_firework(505, 310, 138, -74.0, "#ffd86b", "#6ee7b7", "#ff8a4c", is_dark)
-    fw2 = build_firework(815, 338, 162, -31.0, "#ffe082", "#f472b6", "#7dd3fc", is_dark)
+    # Two rare stray fireworks popping off from the back of Gandalf's cart (~32px to his left)
+    # Cycle is 90s; firework 1 launches at t=11.05s (hat at x=434 -> cart rear at x=402, crest y=300)
+    # Firework 2 launches at t=54.05s (hat at x=792 -> cart rear at x=760, crest y=336)
+    fw1 = build_firework(402, 304, 132, -74.0, "#ffd86b", "#6ee7b7", "#ff8a4c", is_dark)
+    fw2 = build_firework(760, 340, 158, -31.0, "#ffe082", "#f472b6", "#7dd3fc", is_dark)
 
     base_bg = "#0d1514" if is_dark else "#f7f4ec"
     hat_body = "#637286" if is_dark else "#555f6e"
@@ -632,8 +632,8 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
     @keyframes fwRise {{
       0%, 94% {{ transform: translate(0px, 0px); opacity: 0; }}
       94.5% {{ transform: translate(0px, 0px); opacity: 1; }}
-      96.4% {{ transform: translate(10px, var(--fw-dy)); opacity: 1; }}
-      96.8%, 100% {{ transform: translate(10px, var(--fw-dy)); opacity: 0; }}
+      96.4% {{ transform: translate(-8px, var(--fw-dy)); opacity: 1; }}
+      96.8%, 100% {{ transform: translate(-8px, var(--fw-dy)); opacity: 0; }}
     }}
     @keyframes fwBurst {{
       0%, 96.1% {{ transform: scale(0.08); opacity: 0; }}

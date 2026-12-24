@@ -217,8 +217,8 @@
     @keyframes fwRise {
       0%, 94% { transform: translate(0px, 0px); opacity: 0; }
       94.5% { transform: translate(0px, 0px); opacity: 1; }
-      96.4% { transform: translate(10px, var(--fw-dy)); opacity: 1; }
-      96.8%, 100% { transform: translate(10px, var(--fw-dy)); opacity: 0; }
+      96.4% { transform: translate(-8px, var(--fw-dy)); opacity: 1; }
+      96.8%, 100% { transform: translate(-8px, var(--fw-dy)); opacity: 0; }
     }
     @keyframes fwBurst {
       0%, 96.1% { transform: scale(0.08); opacity: 0; }
@@ -284,14 +284,14 @@
       
       <g opacity="0.82" style="mix-blend-mode:screen">
         <!-- Ascending spark streak from Gandalf's cart behind the hill -->
-        <g transform="translate(505,310)">
+        <g transform="translate(402,304)">
           <g class="fw-rise" style="animation-delay:-74.0s;--fw-dy:-172px">
             <line x1="0" y1="0" x2="-3" y2="16" stroke="#ffd86b" stroke-width="1.6" stroke-linecap="round" filter="url(#blurTight)"/>
             <circle cx="0" cy="0" r="2.1" fill="#fff7d6"/>
           </g>
         </g>
         <!-- Sky burst of curved spark trails -->
-        <g transform="translate(515,138)">
+        <g transform="translate(394,132)">
           <g class="fw-burst" style="animation-delay:-74.0s">
             <circle cx="0" cy="0" r="28" fill="url(#fwGlow)" filter="url(#blurGlow)"/>
             <g filter="url(#blurTight)">
@@ -315,14 +315,14 @@
       
       <g opacity="0.82" style="mix-blend-mode:screen">
         <!-- Ascending spark streak from Gandalf's cart behind the hill -->
-        <g transform="translate(815,338)">
-          <g class="fw-rise" style="animation-delay:-31.0s;--fw-dy:-176px">
+        <g transform="translate(760,340)">
+          <g class="fw-rise" style="animation-delay:-31.0s;--fw-dy:-182px">
             <line x1="0" y1="0" x2="-3" y2="16" stroke="#ffd86b" stroke-width="1.6" stroke-linecap="round" filter="url(#blurTight)"/>
             <circle cx="0" cy="0" r="2.1" fill="#fff7d6"/>
           </g>
         </g>
         <!-- Sky burst of curved spark trails -->
-        <g transform="translate(825,162)">
+        <g transform="translate(752,158)">
           <g class="fw-burst" style="animation-delay:-31.0s">
             <circle cx="0" cy="0" r="28" fill="url(#fwGlow)" filter="url(#blurGlow)"/>
             <g filter="url(#blurTight)">
