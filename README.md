@@ -4,6 +4,12 @@ A paired **Light & Dark** Antigravity UI theme set in the rolling green hills of
 
 *(Unlike [Plains of Mordor](https://github.com/devicenul/mordor-agy-theme), the Shire actually gets sunshine — so this one ships with both Light and Dark modes under the same **The Shire** preset and switches automatically with your appearance mode.)*
 
+| Light Mode | Dark Mode |
+| :---: | :---: |
+| ![The Shire — Light](docs/preview-light.jpg) | ![The Shire — Dark](docs/preview-dark.jpg) |
+
+*Static previews — inside Antigravity, chimney smoke curls into the air, hearthlight flickers behind the round windows, and Gandalf's cart quietly ambles along the sunken lane behind the hills.*
+
 ## What's Inside
 
 - **Light Mode (`shire-light`)** — Warm Shire parchment (`#f7f4ec`), oak-bark ink (`#1f291e`), Bag End door green accents (`#2d6a3e`), honey-oak inline code (`#7a4a0c`), and sky-blue links (`#1a5d8f`).
@@ -22,7 +28,7 @@ All color pairs pass WCAG 2.1 contrast checks automatically, all four SVGs stay 
 
 ### Option 1: From a Release Zip (Easiest)
 
-1. Download `shire-theme.zip` from the [Releases](https://github.com/devicenul/shire-theme-agy/releases) page.
+1. Download `shire-theme.zip` from the [Releases](https://github.com/devicenul/shire-theme-agy/releases) page — or if you want the whole fellowship of themes in one go, grab the all-in-one [Middle-earth Theme Bundle (`devicenul/lotr-agy-theme`)](https://github.com/devicenul/lotr-agy-theme).
 2. Unzip it into your Antigravity plugins folder so you end up with:
    ```text
    ~/.gemini/config/plugins/the-shire/
