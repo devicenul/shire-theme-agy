@@ -51,7 +51,7 @@
     "chat": {
       "src": "assets/shire-light-chat.svg",
       "rendering": "auto",
-      "opacity": 0.28
+      "opacity": 0.46
     }
   }
 }

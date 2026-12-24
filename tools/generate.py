@@ -79,7 +79,7 @@ THEME_LIGHT = {
         "chat": {
             "src": "assets/shire-light-chat.svg",
             "rendering": "auto",
-            "opacity": 0.28,
+            "opacity": 0.46,
         },
     },
 }
@@ -191,26 +191,25 @@ def check_wcag(theme: dict) -> bool:
 
 
 def build_chimney_smoke(is_dark: bool) -> str:
-    """Occasional soft puffs of woodsmoke drifting from the 5 Hobbit-hole chimneys."""
+    """Occasional, pseudo-random puffs of woodsmoke drifting from the 5 Hobbit-hole chimneys."""
     chimneys = [
-        # (x, y, scale, cycle_s, delay_s)
-        (38, 358, 1.05, 19.0, -2.0),
-        (432, 392, 0.78, 23.0, -9.5),
-        (576, 412, 0.62, 27.0, -16.0),
-        (934, 456, 0.70, 21.0, -5.0),
-        (1054, 438, 1.15, 17.0, -11.5),
+        # (x, y, scale, cycle_s, delay_s, drift_cls, puff_count)
+        (38, 358, 1.05, 23.9, -2.3, "smoke-puff-a", 3),
+        (432, 392, 0.78, 31.3, -14.7, "smoke-puff-b", 2),
+        (576, 412, 0.64, 37.1, -26.5, "smoke-puff-c", 2),
+        (934, 456, 0.72, 29.7, -8.4, "smoke-puff-b", 3),
+        (1054, 438, 1.15, 19.3, -11.9, "smoke-puff-a", 3),
     ]
-    fill = "#b8c7d8" if is_dark else "#f7f9fb"
-    base_op = "0.42" if is_dark else "0.62"
+    fill = "#bcccd9" if is_dark else "#f8fafc"
+    base_op = "0.45" if is_dark else "0.66"
     parts = []
-    for idx, (cx, cy, sc, dur, delay) in enumerate(chimneys):
+    for idx, (cx, cy, sc, dur, delay, cls, count) in enumerate(chimneys):
         puffs = []
-        # 3 staggered puffs per chimney, then a quiet pause in the cycle
-        for p in range(3):
-            p_delay = delay - (p * 1.45)
-            r = 5.5 + p * 1.2
+        for p in range(count):
+            p_delay = delay - (p * (1.35 + (idx % 3) * 0.35))
+            r = 5.2 + p * 1.25
             puffs.append(
-                f'<circle cx="0" cy="0" r="{r:.1f}" fill="{fill}" class="smoke-puff" '
+                f'<circle cx="0" cy="0" r="{r:.1f}" fill="{fill}" class="{cls}" '
                 f'style="animation-duration:{dur:.1f}s;animation-delay:{p_delay:.2f}s"/>'
             )
         parts.append(
@@ -245,23 +244,23 @@ def build_twinkling_stars() -> str:
 
 
 def build_hearth_windows() -> str:
-    """Warm flickering fireplace light glowing from all 9 round Hobbit-hole windows."""
+    """Warm, pseudo-randomly flickering fireplace light glowing from all 9 round Hobbit-hole windows."""
     windows = [
-        # (cx, cy, r_glass, r_halo, dur, delay)
-        (110, 456, 8.5, 28, 4.8, -0.4),
-        (206, 456, 8.5, 28, 5.4, -2.1),
-        (356, 460, 7.0, 22, 6.1, -1.3),
-        (424, 460, 7.0, 22, 5.1, -3.7),
-        (582, 465, 5.5, 18, 6.5, -0.9),
-        (856, 562, 8.5, 28, 4.6, -2.8),
-        (924, 565, 8.5, 28, 5.8, -1.6),
-        (1064, 582, 12.0, 42, 4.9, -0.7),
-        (1216, 596, 13.0, 46, 5.5, -3.1),
+        # (cx, cy, r_glass, r_halo, dur, delay, cls)
+        (110, 456, 8.5, 28, 4.3, -0.7, "hearth-a"),
+        (206, 456, 8.5, 28, 6.7, -4.1, "hearth-b"),
+        (356, 460, 7.0, 22, 5.9, -2.3, "hearth-c"),
+        (424, 460, 7.0, 22, 8.3, -5.8, "hearth-a"),
+        (582, 465, 5.5, 18, 7.1, -1.4, "hearth-b"),
+        (856, 562, 8.5, 28, 3.7, -2.9, "hearth-c"),
+        (924, 565, 8.5, 28, 6.1, -0.3, "hearth-a"),
+        (1064, 582, 12.0, 42, 5.3, -3.6, "hearth-b"),
+        (1216, 596, 13.0, 46, 7.9, -6.2, "hearth-c"),
     ]
     out = []
-    for cx, cy, rg, rh, dur, delay in windows:
+    for cx, cy, rg, rh, dur, delay, cls in windows:
         out.append(
-            f'<g class="hearth-flicker" style="animation-duration:{dur:.1f}s;animation-delay:{delay:.1f}s">'
+            f'<g class="{cls}" style="animation-duration:{dur:.1f}s;animation-delay:{delay:.1f}s">'
             f'<circle cx="{cx}" cy="{cy}" r="{rh}" fill="url(#hearthHalo)" filter="url(#blurGlow)"/>'
             f'<circle cx="{cx}" cy="{cy}" r="{rg:.1f}" fill="url(#hearthCore)" filter="url(#blurTight)"/>'
             f"</g>"
@@ -359,8 +358,10 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
     fw2 = build_firework(815, 338, 162, -31.0, "#ffe082", "#f472b6", "#7dd3fc", is_dark)
 
     base_bg = "#0d1514" if is_dark else "#f7f4ec"
-    hat_body = "#2c3542" if is_dark else "#555f6e"
-    hat_shadow = "#1d242e" if is_dark else "#3e4654"
+    hat_body = "#637286" if is_dark else "#555f6e"
+    hat_shadow = "#445163" if is_dark else "#3e4654"
+    hat_rim = "#a8c0dc" if is_dark else "#8c96a6"
+    img_filter = "" if is_dark else ' filter="url(#dayRichness)"'
 
     # Surface-specific fade / readability glaze
     if surface == "home":
@@ -426,6 +427,15 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
     <filter id="smokeBlur" x="-40%" y="-40%" width="180%" height="180%">
       <feGaussianBlur stdDeviation="3.4"/>
     </filter>
+    <!-- Subtle vibrancy and contrast lift for Light mode so the Shire feels crisp, never washed out -->
+    <filter id="dayRichness" color-interpolation-filters="sRGB">
+      <feColorMatrix type="saturate" values="1.16" result="sat"/>
+      <feComponentTransfer in="sat">
+        <feFuncR type="linear" slope="1.05" intercept="-0.03"/>
+        <feFuncG type="linear" slope="1.06" intercept="-0.03"/>
+        <feFuncB type="linear" slope="1.05" intercept="-0.02"/>
+      </feComponentTransfer>
+    </filter>
     <filter id="happyCloud" x="-25%" y="-35%" width="150%" height="170%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.012 0.022" numOctaves="5" seed="14" result="rawNoise"/>
       <feColorMatrix in="rawNoise" type="matrix"
@@ -489,9 +499,9 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
       <stop offset="100%" stop-color="{base_bg}" stop-opacity="1"/>
     </linearGradient>
     <radialGradient id="chatVignette" cx="50%" cy="48%" r="74%">
-      <stop offset="0%" stop-color="{base_bg}" stop-opacity="{0.14 if is_dark else 0.12}"/>
-      <stop offset="72%" stop-color="{base_bg}" stop-opacity="{0.24 if is_dark else 0.22}"/>
-      <stop offset="100%" stop-color="{base_bg}" stop-opacity="{0.52 if is_dark else 0.38}"/>
+      <stop offset="0%" stop-color="{base_bg}" stop-opacity="{0.14 if is_dark else 0.03}"/>
+      <stop offset="72%" stop-color="{base_bg}" stop-opacity="{0.24 if is_dark else 0.09}"/>
+      <stop offset="100%" stop-color="{base_bg}" stop-opacity="{0.52 if is_dark else 0.20}"/>
     </radialGradient>
   </defs>
 
@@ -507,14 +517,28 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
     .cloud-2 {{ animation: cloudFloat 168s linear infinite -92s; }}
     .cloud-3 {{ animation: cloudFloat 152s linear infinite -130s; }}
 
-    /* Occasional Chimney Smoke Puffs */
-    @keyframes smokeDrift {{
-      0%, 58% {{ transform: translate(0px, 0px) scale(0.45); opacity: 0; }}
-      66% {{ opacity: 0.72; }}
-      84% {{ opacity: 0.34; }}
-      100% {{ transform: translate(22px, -62px) scale(2.1); opacity: 0; }}
+    /* Occasional Chimney Smoke Puffs (3 distinct asynchronous drift patterns) */
+    @keyframes smokeDriftA {{
+      0%, 54% {{ transform: translate(0px, 0px) scale(0.45); opacity: 0; }}
+      62% {{ opacity: 0.74; }}
+      82% {{ opacity: 0.34; }}
+      100% {{ transform: translate(24px, -64px) scale(2.15); opacity: 0; }}
     }}
-    .smoke-puff {{ animation: smokeDrift 18s ease-out infinite; }}
+    @keyframes smokeDriftB {{
+      0%, 62% {{ transform: translate(0px, 0px) scale(0.42); opacity: 0; }}
+      70% {{ opacity: 0.68; }}
+      86% {{ opacity: 0.28; }}
+      100% {{ transform: translate(16px, -56px) scale(1.95); opacity: 0; }}
+    }}
+    @keyframes smokeDriftC {{
+      0%, 68% {{ transform: translate(0px, 0px) scale(0.40); opacity: 0; }}
+      75% {{ opacity: 0.64; }}
+      89% {{ opacity: 0.25; }}
+      100% {{ transform: translate(28px, -52px) scale(1.85); opacity: 0; }}
+    }}
+    .smoke-puff-a {{ animation: smokeDriftA 23.9s ease-out infinite; }}
+    .smoke-puff-b {{ animation: smokeDriftB 31.3s ease-out infinite; }}
+    .smoke-puff-c {{ animation: smokeDriftC 37.1s ease-out infinite; }}
 
     /* Night Moon Halo and Twinkling Stars */
     @keyframes moonBreathe {{
@@ -525,16 +549,36 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
       0%, 100% {{ opacity: 0.28; transform: scale(0.82); }}
       50% {{ opacity: 1; transform: scale(1.22); }}
     }}
-    @keyframes hearthFlicker {{
-      0%, 100% {{ opacity: 0.76; }}
-      22% {{ opacity: 0.96; }}
-      41% {{ opacity: 0.80; }}
-      65% {{ opacity: 1.00; }}
-      82% {{ opacity: 0.84; }}
+    /* 3 independent organic hearth-flicker rhythms so windows never pulse in sync */
+    @keyframes hearthFlickerA {{
+      0%, 100% {{ opacity: 0.66; }}
+      18% {{ opacity: 0.98; }}
+      31% {{ opacity: 0.72; }}
+      54% {{ opacity: 0.92; }}
+      76% {{ opacity: 0.60; }}
+      88% {{ opacity: 0.95; }}
+    }}
+    @keyframes hearthFlickerB {{
+      0%, 100% {{ opacity: 0.88; }}
+      14% {{ opacity: 0.62; }}
+      38% {{ opacity: 1.00; }}
+      52% {{ opacity: 0.76; }}
+      69% {{ opacity: 0.94; }}
+      85% {{ opacity: 0.68; }}
+    }}
+    @keyframes hearthFlickerC {{
+      0%, 100% {{ opacity: 0.74; }}
+      24% {{ opacity: 0.58; }}
+      43% {{ opacity: 0.96; }}
+      61% {{ opacity: 0.82; }}
+      74% {{ opacity: 1.00; }}
+      91% {{ opacity: 0.64; }}
     }}
     .moon-halo {{ transform-origin: 932px 154px; animation: moonBreathe 14s ease-in-out infinite; }}
     .star-twinkle {{ transform-box: fill-box; transform-origin: center; animation: starTwinkle 5.2s ease-in-out infinite; }}
-    .hearth-flicker {{ animation: hearthFlicker 5.0s ease-in-out infinite; }}
+    .hearth-a {{ animation: hearthFlickerA 4.3s ease-in-out infinite; }}
+    .hearth-b {{ animation: hearthFlickerB 6.7s ease-in-out infinite; }}
+    .hearth-c {{ animation: hearthFlickerC 5.9s ease-in-out infinite; }}
 
     /* Tiny Garden Butterflies (Light) */
     @keyframes bflyPathA {{
@@ -600,7 +644,7 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
       .cloud-2 {{ transform: translateX(780px); opacity: 0.80; }}
       .cloud-3 {{ transform: translateX(1060px); opacity: 0.72; }}
       .gandalf-ride {{ transform: translate(448px, 307px); opacity: 0.92; }}
-      .hearth-flicker {{ opacity: 0.92; }}
+      .hearth-a, .hearth-b, .hearth-c {{ opacity: 0.90; }}
       .star-twinkle {{ opacity: 0.8; }}
     }}
   </style>
@@ -610,7 +654,7 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
 
   <g transform="translate(0, {y_shift})">
     <!-- 1. Photorealistic Hobbiton Matte Painting Base -->
-    <image href="data:image/jpeg;base64,{b64_img}" x="0" y="0" width="1344" height="756" preserveAspectRatio="none"/>
+    <image href="data:image/jpeg;base64,{b64_img}" x="0" y="0" width="1344" height="756" preserveAspectRatio="none"{img_filter}/>
     {sky_fx}
 
     <!-- 4. Gandalf's Pointy Hat Peeking Behind the Hill Crest + Occasional Stray Fireworks -->
@@ -619,7 +663,8 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
         <g class="hat-bob">
           <!-- Pointed grey wizard hat; lower half is clipped behind the grass hill crest -->
           <path d="M -9 4 L -2 -14 Q 1 -21 6 -23 Q 5 -15 8 4 Z" fill="{hat_body}"/>
-          <path d="M 1 -19 Q 4 -14 6 4 L 8 4 Q 5 -15 6 -23 Z" fill="{hat_shadow}" opacity="0.65"/>
+          <path d="M -9 4 L -2 -14 Q 0 -19 4 -22 Q 0 -14 -4 4 Z" fill="{hat_shadow}" opacity="0.65"/>
+          <path d="M 4 -22 Q 5 -15 8 4" fill="none" stroke="{hat_rim}" stroke-width="1.3" stroke-linecap="round" opacity="{0.72 if is_dark else 0.35}"/>
           <ellipse cx="0" cy="4" rx="14" ry="2.6" fill="{hat_shadow}"/>
         </g>
       </g>
