@@ -204,14 +204,14 @@
       0%, 100% { transform: translateY(0px) rotate(-1.8deg); }
       50% { transform: translateY(-2.2px) rotate(1.8deg); }
     }
-    /* Follow-through flop on Gandalf's bent hat tip, slightly lagged behind the cart bounce */
+    /* Follow-through flop on Gandalf's slightly bent hat tip, lagged behind the cart bounce */
     @keyframes hatFlop {
-      0%, 100% { transform: rotate(-7deg); }
-      50% { transform: rotate(10deg); }
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(9deg); }
     }
     .gandalf-ride { animation: gandalfRide 90s linear infinite; }
     .hat-bob { transform-box: fill-box; transform-origin: center bottom; animation: hatBob 0.85s ease-in-out infinite; }
-    .hat-flop { transform-origin: 0px -11px; animation: hatFlop 0.85s ease-in-out infinite -0.18s; }
+    .hat-flop { transform-origin: 0.2px -14px; animation: hatFlop 0.85s ease-in-out infinite -0.18s; }
 
     /* Rare Stray Fireworks Popping from Gandalf's Hidden Cart */
     @keyframes fwRise {
@@ -268,15 +268,15 @@
     <g id="gandalf-and-fireworks" mask="url(#behindHillMask)">
       <g class="gandalf-ride">
         <g class="hat-bob">
-          <!-- Pointed grey wizard hat with bent-over floppy tip; lower half clipped behind the hill crest -->
-          <path d="M -9.5 4 L -3.8 -12 Q 0 -13.5 4.2 -11.5 L 8.5 4 Z" fill="#555f6e"/>
-          <path d="M -9.5 4 L -3.8 -12 L -0.5 -12 L -4.2 4 Z" fill="#3e4654" opacity="0.65"/>
-          <path d="M 4.2 -11.5 L 8.5 4" fill="none" stroke="#8c96a6" stroke-width="1.2" stroke-linecap="round" opacity="0.3"/>
-          <!-- Bent-over upper tip flopping in rhythm with the cart bounce -->
+          <!-- Classic pointed grey wizard hat; lower half clipped behind the hill crest -->
+          <path d="M -9 4 L -3.2 -14 L 3.8 -14 L 8 4 Z" fill="#555f6e"/>
+          <path d="M -9 4 L -3.2 -14 L -0.4 -14 L -4.2 4 Z" fill="#3e4654" opacity="0.65"/>
+          <path d="M 3.8 -14 L 8 4" fill="none" stroke="#8c96a6" stroke-width="1.2" stroke-linecap="round" opacity="0.3"/>
+          <!-- Slightly bent upper tip flexing along the crease in rhythm with the cart bounce -->
           <g class="hat-flop">
-            <path d="M -3.8 -11.5 Q -1.5 -19.5 5.5 -21.5 Q 10.5 -22.2 13.5 -18.2 Q 9.2 -17.8 6.8 -15.5 Q 4.8 -13.6 4.2 -11.2 Z" fill="#555f6e"/>
-            <path d="M -3.8 -11.5 Q -1.5 -19.5 5.5 -21.5 Q 1.5 -17.5 0.5 -11.5 Z" fill="#3e4654" opacity="0.55"/>
-            <path d="M 4.5 -21.2 Q 9.8 -22.0 13.3 -18.2" fill="none" stroke="#8c96a6" stroke-width="1.25" stroke-linecap="round" opacity="0.38"/>
+            <path d="M -3.2 -13.6 Q -1.2 -19.5 5.2 -23.0 Q 5.6 -18.5 3.8 -13.6 Z" fill="#555f6e"/>
+            <path d="M -3.2 -13.6 Q -1.2 -19.5 5.2 -23.0 Q 1.0 -18.5 -0.4 -13.6 Z" fill="#3e4654" opacity="0.55"/>
+            <path d="M 5.1 -22.8 Q 5.5 -18.4 3.8 -13.8" fill="none" stroke="#8c96a6" stroke-width="1.2" stroke-linecap="round" opacity="0.35"/>
           </g>
           <ellipse cx="0" cy="4" rx="14" ry="2.6" fill="#3e4654"/>
         </g>
