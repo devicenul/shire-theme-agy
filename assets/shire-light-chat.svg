@@ -12,13 +12,13 @@
     <filter id="smokeBlur" x="-40%" y="-40%" width="180%" height="180%">
       <feGaussianBlur stdDeviation="3.4"/>
     </filter>
-    <!-- Subtle vibrancy and contrast lift for Light mode so the Shire feels crisp, never washed out -->
+    <!-- Filmic midtone richness for Light mode (tames bright sky glare so nothing looks blown out) -->
     <filter id="dayRichness" color-interpolation-filters="sRGB">
-      <feColorMatrix type="saturate" values="1.16" result="sat"/>
+      <feColorMatrix type="saturate" values="1.14" result="sat"/>
       <feComponentTransfer in="sat">
-        <feFuncR type="linear" slope="1.05" intercept="-0.03"/>
-        <feFuncG type="linear" slope="1.06" intercept="-0.03"/>
-        <feFuncB type="linear" slope="1.05" intercept="-0.02"/>
+        <feFuncR type="linear" slope="0.93" intercept="-0.01"/>
+        <feFuncG type="linear" slope="0.94" intercept="-0.01"/>
+        <feFuncB type="linear" slope="0.92" intercept="-0.01"/>
       </feComponentTransfer>
     </filter>
     <filter id="happyCloud" x="-25%" y="-35%" width="150%" height="170%" color-interpolation-filters="sRGB">
@@ -78,15 +78,15 @@
 
     <!-- Surface Fades -->
     <linearGradient id="homeBottomFade" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#f7f4ec" stop-opacity="0"/>
-      <stop offset="48%" stop-color="#f7f4ec" stop-opacity="0.72"/>
-      <stop offset="84%" stop-color="#f7f4ec" stop-opacity="0.98"/>
-      <stop offset="100%" stop-color="#f7f4ec" stop-opacity="1"/>
+      <stop offset="0%" stop-color="#efeae0" stop-opacity="0"/>
+      <stop offset="48%" stop-color="#efeae0" stop-opacity="0.72"/>
+      <stop offset="84%" stop-color="#efeae0" stop-opacity="0.98"/>
+      <stop offset="100%" stop-color="#efeae0" stop-opacity="1"/>
     </linearGradient>
     <radialGradient id="chatVignette" cx="50%" cy="48%" r="74%">
-      <stop offset="0%" stop-color="#f7f4ec" stop-opacity="0.03"/>
-      <stop offset="72%" stop-color="#f7f4ec" stop-opacity="0.09"/>
-      <stop offset="100%" stop-color="#f7f4ec" stop-opacity="0.2"/>
+      <stop offset="0%" stop-color="#efeae0" stop-opacity="0.03"/>
+      <stop offset="72%" stop-color="#efeae0" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#efeae0" stop-opacity="0.2"/>
     </radialGradient>
   </defs>
 
@@ -241,7 +241,7 @@
   </style>
 
   <!-- Base theme fill -->
-  <rect width="1344" height="756" fill="#f7f4ec"/>
+  <rect width="1344" height="756" fill="#efeae0"/>
 
   <g transform="translate(0, 0)">
     <!-- 1. Photorealistic Hobbiton Matte Painting Base -->

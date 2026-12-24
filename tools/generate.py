@@ -31,24 +31,24 @@ THEME_LIGHT = {
     "label": "The Shire",
     "mode": "light",
     "seeds": {
-        "background": "#f7f4ec",
-        "foreground": "#1f291e",
-        "primary": "#2d6a3e",
-        "primaryForeground": "#f9f7f2",
-        "codeForeground": "#7a4a0c",
-        "sidebar": "#efebe0",
-        "card": "#f2eee4",
-        "homeGlow": "#78b85a26",
-        "border": "#3c4a351f",
-        "cardBorder": "#3c4a3529",
-        "link": "#1a5d8f",
-        "success": "#236b3b",
-        "warning": "#995c00",
-        "error": "#b8322a",
-        "sidebarStrong": "#e6e0d2",
-        "cardStrong": "#ebe6d9",
-        "borderStrong": "#2f3d2945",
-        "cardBorderStrong": "#2f3d2954",
+        "background": "#efeae0",
+        "foreground": "#1c261b",
+        "primary": "#296339",
+        "primaryForeground": "#f7f5ef",
+        "codeForeground": "#6e4209",
+        "sidebar": "#e6e0d3",
+        "card": "#e9e3d7",
+        "homeGlow": "#68a64c26",
+        "border": "#36453024",
+        "cardBorder": "#3645302e",
+        "link": "#165482",
+        "success": "#1f6135",
+        "warning": "#8a5200",
+        "error": "#a82c24",
+        "sidebarStrong": "#dcd5c6",
+        "cardStrong": "#e1dacb",
+        "borderStrong": "#2a38254a",
+        "cardBorderStrong": "#2a382559",
     },
     "syntax": {
         "comment": "#5e6b58",
@@ -79,7 +79,7 @@ THEME_LIGHT = {
         "chat": {
             "src": "assets/shire-light-chat.svg",
             "rendering": "auto",
-            "opacity": 0.46,
+            "opacity": 0.36,
         },
     },
 }
@@ -357,7 +357,7 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
     fw1 = build_firework(402, 304, 132, -74.0, "#ffd86b", "#6ee7b7", "#ff8a4c", is_dark)
     fw2 = build_firework(760, 340, 158, -31.0, "#ffe082", "#f472b6", "#7dd3fc", is_dark)
 
-    base_bg = "#0d1514" if is_dark else "#f7f4ec"
+    base_bg = "#0d1514" if is_dark else "#efeae0"
     hat_body = "#637286" if is_dark else "#555f6e"
     hat_shadow = "#445163" if is_dark else "#3e4654"
     hat_rim = "#a8c0dc" if is_dark else "#8c96a6"
@@ -427,13 +427,13 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
     <filter id="smokeBlur" x="-40%" y="-40%" width="180%" height="180%">
       <feGaussianBlur stdDeviation="3.4"/>
     </filter>
-    <!-- Subtle vibrancy and contrast lift for Light mode so the Shire feels crisp, never washed out -->
+    <!-- Filmic midtone richness for Light mode (tames bright sky glare so nothing looks blown out) -->
     <filter id="dayRichness" color-interpolation-filters="sRGB">
-      <feColorMatrix type="saturate" values="1.16" result="sat"/>
+      <feColorMatrix type="saturate" values="1.14" result="sat"/>
       <feComponentTransfer in="sat">
-        <feFuncR type="linear" slope="1.05" intercept="-0.03"/>
-        <feFuncG type="linear" slope="1.06" intercept="-0.03"/>
-        <feFuncB type="linear" slope="1.05" intercept="-0.02"/>
+        <feFuncR type="linear" slope="0.93" intercept="-0.01"/>
+        <feFuncG type="linear" slope="0.94" intercept="-0.01"/>
+        <feFuncB type="linear" slope="0.92" intercept="-0.01"/>
       </feComponentTransfer>
     </filter>
     <filter id="happyCloud" x="-25%" y="-35%" width="150%" height="170%" color-interpolation-filters="sRGB">

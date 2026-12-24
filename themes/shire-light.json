@@ -3,24 +3,24 @@
   "label": "The Shire",
   "mode": "light",
   "seeds": {
-    "background": "#f7f4ec",
-    "foreground": "#1f291e",
-    "primary": "#2d6a3e",
-    "primaryForeground": "#f9f7f2",
-    "codeForeground": "#7a4a0c",
-    "sidebar": "#efebe0",
-    "card": "#f2eee4",
-    "homeGlow": "#78b85a26",
-    "border": "#3c4a351f",
-    "cardBorder": "#3c4a3529",
-    "link": "#1a5d8f",
-    "success": "#236b3b",
-    "warning": "#995c00",
-    "error": "#b8322a",
-    "sidebarStrong": "#e6e0d2",
-    "cardStrong": "#ebe6d9",
-    "borderStrong": "#2f3d2945",
-    "cardBorderStrong": "#2f3d2954"
+    "background": "#efeae0",
+    "foreground": "#1c261b",
+    "primary": "#296339",
+    "primaryForeground": "#f7f5ef",
+    "codeForeground": "#6e4209",
+    "sidebar": "#e6e0d3",
+    "card": "#e9e3d7",
+    "homeGlow": "#68a64c26",
+    "border": "#36453024",
+    "cardBorder": "#3645302e",
+    "link": "#165482",
+    "success": "#1f6135",
+    "warning": "#8a5200",
+    "error": "#a82c24",
+    "sidebarStrong": "#dcd5c6",
+    "cardStrong": "#e1dacb",
+    "borderStrong": "#2a38254a",
+    "cardBorderStrong": "#2a382559"
   },
   "syntax": {
     "comment": "#5e6b58",
@@ -51,7 +51,7 @@
     "chat": {
       "src": "assets/shire-light-chat.svg",
       "rendering": "auto",
-      "opacity": 0.46
+      "opacity": 0.36
     }
   }
 }
