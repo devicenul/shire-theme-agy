@@ -351,6 +351,32 @@ def build_butterflies(is_home: bool) -> str:
     return "\n      ".join(out)
 
 
+def build_distant_birds() -> str:
+    """Rare distant flock of 4 tiny birds gliding peacefully across the far Shire hills (Light Home-only)."""
+    # (dx, dy, scale, flap_dur, flap_delay)
+    flock = [
+        (0, 0, 1.00, 0.89, -0.14),
+        (-18, 9, 0.86, 1.03, -0.52),
+        (-34, -7, 0.78, 0.97, -0.78),
+        (-52, 5, 0.70, 1.13, -0.31),
+    ]
+    birds_xml = "\n        ".join(
+        f'<g transform="translate({dx},{dy}) scale({sc:.2f})">'
+        f'<path d="M -4.2 0.8 Q -2.1 -1.8 0 0 Q 2.1 -1.8 4.2 0.8" fill="none" stroke="#4f5f70" '
+        f'stroke-width="1.15" stroke-linecap="round" class="flock-wing" '
+        f'style="animation-duration:{f_dur:.2f}s;animation-delay:{f_del:.2f}s"/>'
+        f"</g>"
+        for dx, dy, sc, f_dur, f_del in flock
+    )
+    return (
+        '<g id="distant-bird-flock" mask="url(#behindHillMask)" opacity="0.72">\n'
+        '      <g class="flock-glide">\n'
+        f'        {birds_xml}\n'
+        '      </g>\n'
+        '    </g>'
+    )
+
+
 def build_firework(
     fx: int,
     fy: int,
@@ -632,6 +658,26 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
             "      .cloud-3 { transform: translateX(1060px); opacity: 0.72; }",
             "      .bfly-a, .bfly-b, .bfly-c, .bfly-d { opacity: 0.65; }",
         ])
+        if is_home:
+            style_parts.append(
+                """    /* Rare Distant Flock of Tiny Birds Gliding Across the Far Hills (Light Home-only, 107s prime cycle) */
+    @keyframes flockGlide {
+      0%, 50% { transform: translate(160px, 232px); opacity: 0; }
+      55% { transform: translate(275px, 224px); opacity: 0.88; }
+      70% { transform: translate(625px, 204px); opacity: 0.90; }
+      82% { transform: translate(910px, 192px); opacity: 0.82; }
+      87%, 100% { transform: translate(1040px, 186px); opacity: 0; }
+    }
+    @keyframes flockWing {
+      0%, 100% { transform: scaleY(1); }
+      28% { transform: scaleY(0.28); }
+      56% { transform: scaleY(0.95); }
+      78% { transform: scaleY(0.76); }
+    }
+    .flock-glide { animation: flockGlide 107s linear infinite -39s; }
+    .flock-wing { transform-box: fill-box; transform-origin: center; animation: flockWing 0.97s ease-in-out infinite; }"""
+            )
+            reduced_parts.append("      .flock-glide { opacity: 0; display: none; }")
     else:
         style_parts.append(
             """    /* Night Moon Halo, Asymmetric Twinkling Stars and Hearth Windows */
@@ -808,7 +854,8 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
       {hearth_xml}
     </g>{fireflies_layer}"""
     else:
-        sky_fx = """
+        birds_layer = f"\n    <!-- 2b. Rare Distant Flock of Tiny Birds (Light Home-only) -->\n    {build_distant_birds()}" if is_home else ""
+        sky_fx = f"""
     <!-- 2. Sparse Happy Floating Clouds across the Clear Blue Sky (filter on static inner <g> for GPU caching) -->
     <g id="day-clouds-fx" mask="url(#behindHillMask)">
       <g class="cloud-1">
@@ -830,7 +877,7 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
           <ellipse cx="182" cy="54" rx="72" ry="28" fill="url(#dayCloudGrad)" opacity="0.90"/>
         </g>
       </g>
-    </g>"""
+    </g>{birds_layer}"""
         bfly_op = "1" if is_home else "0.75"
         terrain_fx = f"""
     <!-- 6. Very Tiny Butterflies Flitting Between Garden Flower Patches -->

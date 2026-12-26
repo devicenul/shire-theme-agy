@@ -129,6 +129,23 @@
     .bfly-d { transform-box: fill-box; transform-origin: center; animation: bflyPathD 37.9s ease-in-out infinite; }
     .wing-flap { transform-box: fill-box; transform-origin: center; animation: wingFlap 0.31s ease-in-out infinite; }
 
+    /* Rare Distant Flock of Tiny Birds Gliding Across the Far Hills (Light Home-only, 107s prime cycle) */
+    @keyframes flockGlide {
+      0%, 50% { transform: translate(160px, 232px); opacity: 0; }
+      55% { transform: translate(275px, 224px); opacity: 0.88; }
+      70% { transform: translate(625px, 204px); opacity: 0.90; }
+      82% { transform: translate(910px, 192px); opacity: 0.82; }
+      87%, 100% { transform: translate(1040px, 186px); opacity: 0; }
+    }
+    @keyframes flockWing {
+      0%, 100% { transform: scaleY(1); }
+      28% { transform: scaleY(0.28); }
+      56% { transform: scaleY(0.95); }
+      78% { transform: scaleY(0.76); }
+    }
+    .flock-glide { animation: flockGlide 107s linear infinite -39s; }
+    .flock-wing { transform-box: fill-box; transform-origin: center; animation: flockWing 0.97s ease-in-out infinite; }
+
     /* Gandalf's Hat Peeking and Bobbing from BEHIND the Rolling Hill Crest (Home-only) */
     @keyframes gandalfRide {
       0% { transform: translate(332px, 323px); opacity: 0; }
@@ -198,6 +215,7 @@
       .cloud-2 { transform: translateX(780px); opacity: 0.80; }
       .cloud-3 { transform: translateX(1060px); opacity: 0.72; }
       .bfly-a, .bfly-b, .bfly-c, .bfly-d { opacity: 0.65; }
+      .flock-glide { opacity: 0; display: none; }
       .gandalf-ride { transform: translate(448px, 307px); opacity: 0.92; }
       .fw-rise-180, .fw-burst-180, .fw-rise-270, .fw-burst-270 { opacity: 0; }
     }
@@ -230,6 +248,15 @@
           <ellipse cx="130" cy="64" rx="110" ry="26" fill="url(#dayCloudGrad)" opacity="0.86"/>
           <ellipse cx="182" cy="54" rx="72" ry="28" fill="url(#dayCloudGrad)" opacity="0.90"/>
         </g>
+      </g>
+    </g>
+    <!-- 2b. Rare Distant Flock of Tiny Birds (Light Home-only) -->
+    <g id="distant-bird-flock" mask="url(#behindHillMask)" opacity="0.72">
+      <g class="flock-glide">
+        <g transform="translate(0,0) scale(1.00)"><path d="M -4.2 0.8 Q -2.1 -1.8 0 0 Q 2.1 -1.8 4.2 0.8" fill="none" stroke="#4f5f70" stroke-width="1.15" stroke-linecap="round" class="flock-wing" style="animation-duration:0.89s;animation-delay:-0.14s"/></g>
+        <g transform="translate(-18,9) scale(0.86)"><path d="M -4.2 0.8 Q -2.1 -1.8 0 0 Q 2.1 -1.8 4.2 0.8" fill="none" stroke="#4f5f70" stroke-width="1.15" stroke-linecap="round" class="flock-wing" style="animation-duration:1.03s;animation-delay:-0.52s"/></g>
+        <g transform="translate(-34,-7) scale(0.78)"><path d="M -4.2 0.8 Q -2.1 -1.8 0 0 Q 2.1 -1.8 4.2 0.8" fill="none" stroke="#4f5f70" stroke-width="1.15" stroke-linecap="round" class="flock-wing" style="animation-duration:0.97s;animation-delay:-0.78s"/></g>
+        <g transform="translate(-52,5) scale(0.70)"><path d="M -4.2 0.8 Q -2.1 -1.8 0 0 Q 2.1 -1.8 4.2 0.8" fill="none" stroke="#4f5f70" stroke-width="1.15" stroke-linecap="round" class="flock-wing" style="animation-duration:1.13s;animation-delay:-0.31s"/></g>
       </g>
     </g>
     <!-- 4. Gandalf's Pointy Hat Peeking Behind the Hill Crest + Occasional Stray Fireworks (Home-only) -->
