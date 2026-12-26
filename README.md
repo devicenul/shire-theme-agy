@@ -12,15 +12,15 @@ A paired **Light & Dark** Antigravity UI theme set in the rolling green hills of
 
 ## What's Inside
 
-- **Light Mode (`shire-light`)** — Warm Shire parchment (`#f7f4ec`), oak-bark ink (`#1f291e`), Bag End door green accents (`#2d6a3e`), honey-oak inline code (`#7a4a0c`), and sky-blue links (`#1a5d8f`).
+- **Light Mode (`shire-light`)** — Warm Shire parchment (`#efeae0`), oak-bark ink (`#1c261b`), Bag End door green accents (`#296339`), honey-oak inline code (`#6e4209`), and sky-blue links (`#165482`).
   - Clear blue morning sky with sparse, soft-drifting cumulus clouds.
   - Occasional puffs of woodsmoke curling up from the Hobbit-hole chimneys.
   - Very, very tiny butterflies flitting between the garden flowerbeds.
 - **Dark Mode (`shire-dark`)** — Deep twilight pine (`#0d1514`), starlight text (`#e5ece8`), warm hearth-amber accents (`#e89b3c`), lantern-gold inline code (`#f2cf7e`), and moonlit-blue links (`#86c1eb`).
   - Cloudless midnight-indigo sky with a glowing moon and gently twinkling stars.
-  - Warm fireplace light flickering inside all nine round Hobbit windows.
+  - Warm fireplace light flickering inside all nine round Hobbit windows and faint warm fireflies drifting over the lower meadow on Home.
   - Occasional chimney smoke rising into the cool night air.
-- **Bonus (Both Modes):** Somewhere along the sunken lane behind the rolling hills, Gandalf's cart is winding its way toward Bag End — you'll only ever catch the pointed tip of his grey hat bobbing from *behind* the hilltops, and once in a long while a stray firework pops off from the cart and bursts into the sky.
+- **Bonus (Home, Both Modes):** Somewhere along the sunken lane behind the rolling hills, Gandalf's cart is winding its way toward Bag End — you'll only ever catch the pointed tip of his grey hat bobbing from *behind* the hilltops, and once in a long while a stray firework pops off from the cart and bursts into the sky. Chat surfaces use a calmer profile with reduced particle density for distraction-free reading.
 
 All color pairs pass WCAG 2.1 contrast checks automatically, all four SVGs stay well under the `400 KiB` budget (`~250–266 KiB`, zero JS), and `@media (prefers-reduced-motion: reduce)` pauses every animation cleanly.
 

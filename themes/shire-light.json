@@ -23,14 +23,14 @@
     "cardBorderStrong": "#2a382559"
   },
   "syntax": {
-    "comment": "#5e6b58",
+    "comment": "#53604e",
     "punctuation": "#556150",
     "property": "#1a5d8f",
-    "deleted": "#b8322a",
+    "deleted": "#a82c24",
     "inserted": "#236b3b",
     "tag": "#2d6a3e",
     "constant": "#8c4f0a",
-    "number": "#995c00",
+    "number": "#874f00",
     "string": "#2b6b3f",
     "attrName": "#7a4a0c",
     "builtin": "#1d6473",
