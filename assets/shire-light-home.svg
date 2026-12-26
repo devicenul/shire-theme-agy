@@ -86,27 +86,47 @@
     .cloud-2 { animation: cloudFloat 167s linear infinite -92s; }
     .cloud-3 { animation: cloudFloat 151s linear infinite -130s; }
 
-    /* Tiny Garden Butterflies (Light) with gentle banking + glide pauses */
+    /* Tiny Garden Butterflies (Light) with staggered quiet stretches, banking and glide pauses */
     @keyframes bflyPathA {
-      0%, 100% { transform: translate(0px, 0px) rotate(-4deg); }
-      20% { transform: translate(18px, -11px) rotate(9deg); }
-      45% { transform: translate(38px, -3px) rotate(-7deg); }
-      70% { transform: translate(22px, -16px) rotate(6deg); }
-      88% { transform: translate(6px, -7px) rotate(-6deg); }
+      0%, 6% { transform: translate(-10px, 6px) rotate(-6deg); opacity: 0; }
+      14% { transform: translate(4px, -4px) rotate(8deg); opacity: 0.96; }
+      28% { transform: translate(24px, -14px) rotate(-7deg); opacity: 1; }
+      44% { transform: translate(44px, -5px) rotate(9deg); opacity: 0.96; }
+      56% { transform: translate(56px, -16px) rotate(-5deg); opacity: 0.85; }
+      64%, 100% { transform: translate(68px, -22px) rotate(4deg); opacity: 0; }
     }
     @keyframes bflyPathB {
-      0%, 100% { transform: translate(0px, 0px) rotate(5deg); }
-      25% { transform: translate(-20px, -12px) rotate(-9deg); }
-      55% { transform: translate(-34px, -4px) rotate(7deg); }
-      80% { transform: translate(-12px, -15px) rotate(-5deg); }
+      0%, 10% { transform: translate(12px, 5px) rotate(6deg); opacity: 0; }
+      18% { transform: translate(-4px, -5px) rotate(-9deg); opacity: 0.95; }
+      35% { transform: translate(-26px, -15px) rotate(7deg); opacity: 1; }
+      50% { transform: translate(-42px, -4px) rotate(-8deg); opacity: 0.92; }
+      60% { transform: translate(-28px, -18px) rotate(5deg); opacity: 0.80; }
+      68%, 100% { transform: translate(-18px, -26px) rotate(-4deg); opacity: 0; }
+    }
+    @keyframes bflyPathC {
+      0%, 16% { transform: translate(-6px, 8px) rotate(-4deg); opacity: 0; }
+      24% { transform: translate(10px, -6px) rotate(10deg); opacity: 0.94; }
+      38% { transform: translate(28px, -12px) rotate(-8deg); opacity: 1; }
+      52% { transform: translate(14px, -2px) rotate(7deg); opacity: 0.95; }
+      64% { transform: translate(-4px, -14px) rotate(-6deg); opacity: 0.82; }
+      72%, 100% { transform: translate(-16px, -20px) rotate(3deg); opacity: 0; }
+    }
+    @keyframes bflyPathD {
+      0%, 20% { transform: translate(0px, 4px) rotate(4deg); opacity: 0; }
+      30% { transform: translate(16px, -7px) rotate(-7deg); opacity: 0.88; }
+      48% { transform: translate(34px, -11px) rotate(6deg); opacity: 0.92; }
+      62% { transform: translate(48px, -4px) rotate(-5deg); opacity: 0.78; }
+      70%, 100% { transform: translate(60px, -10px) rotate(3deg); opacity: 0; }
     }
     @keyframes wingFlap {
       0%, 18%, 100% { transform: scaleX(1); }
       52% { transform: scaleX(0.32); }
       78% { transform: scaleX(0.96); }
     }
-    .bfly-a { animation: bflyPathA 16.1s ease-in-out infinite; }
-    .bfly-b { animation: bflyPathB 19.3s ease-in-out infinite; }
+    .bfly-a { transform-box: fill-box; transform-origin: center; animation: bflyPathA 19.3s ease-in-out infinite; }
+    .bfly-b { transform-box: fill-box; transform-origin: center; animation: bflyPathB 26.9s ease-in-out infinite; }
+    .bfly-c { transform-box: fill-box; transform-origin: center; animation: bflyPathC 23.9s ease-in-out infinite; }
+    .bfly-d { transform-box: fill-box; transform-origin: center; animation: bflyPathD 37.9s ease-in-out infinite; }
     .wing-flap { transform-box: fill-box; transform-origin: center; animation: wingFlap 0.31s ease-in-out infinite; }
 
     /* Gandalf's Hat Peeking and Bobbing from BEHIND the Rolling Hill Crest (Home-only) */
@@ -177,6 +197,7 @@
       .cloud-1 { transform: translateX(180px); opacity: 0.86; }
       .cloud-2 { transform: translateX(780px); opacity: 0.80; }
       .cloud-3 { transform: translateX(1060px); opacity: 0.72; }
+      .bfly-a, .bfly-b, .bfly-c, .bfly-d { opacity: 0.65; }
       .gandalf-ride { transform: translate(448px, 307px); opacity: 0.92; }
       .fw-rise-180, .fw-burst-180, .fw-rise-270, .fw-burst-270 { opacity: 0; }
     }
@@ -302,12 +323,15 @@
     </g>
     
     <!-- 6. Very Tiny Butterflies Flitting Between Garden Flower Patches -->
-    <g id="garden-butterflies">
-      <g transform="translate(96,468)"><g class="bfly-a" style="animation-duration:14.7s;animation-delay:-2.3s"><g class="wing-flap" style="animation-duration:0.27s;animation-delay:-2.3s"><ellipse cx="-1.6" cy="0" rx="1.8" ry="1.05" fill="#fde047" opacity="0.92" transform="rotate(-18 -1.6 0)"/><ellipse cx="1.6" cy="0" rx="1.8" ry="1.05" fill="#fde047" opacity="0.92" transform="rotate(18 1.6 0)"/></g></g></g>
-      <g transform="translate(228,456)"><g class="bfly-b" style="animation-duration:19.3s;animation-delay:-7.8s"><g class="wing-flap" style="animation-duration:0.31s;animation-delay:-7.8s"><ellipse cx="-1.6" cy="0" rx="1.8" ry="1.05" fill="#fed7aa" opacity="0.92" transform="rotate(-18 -1.6 0)"/><ellipse cx="1.6" cy="0" rx="1.8" ry="1.05" fill="#fed7aa" opacity="0.92" transform="rotate(18 1.6 0)"/></g></g></g>
-      <g transform="translate(742,572)"><g class="bfly-a" style="animation-duration:16.1s;animation-delay:-11.4s"><g class="wing-flap" style="animation-duration:0.29s;animation-delay:-11.4s"><ellipse cx="-1.6" cy="0" rx="1.8" ry="1.05" fill="#fef08a" opacity="0.92" transform="rotate(-18 -1.6 0)"/><ellipse cx="1.6" cy="0" rx="1.8" ry="1.05" fill="#fef08a" opacity="0.92" transform="rotate(18 1.6 0)"/></g></g></g>
-      <g transform="translate(964,588)"><g class="bfly-b" style="animation-duration:22.7s;animation-delay:-4.9s"><g class="wing-flap" style="animation-duration:0.37s;animation-delay:-4.9s"><ellipse cx="-1.6" cy="0" rx="1.8" ry="1.05" fill="#bae6fd" opacity="0.92" transform="rotate(-18 -1.6 0)"/><ellipse cx="1.6" cy="0" rx="1.8" ry="1.05" fill="#bae6fd" opacity="0.92" transform="rotate(18 1.6 0)"/></g></g></g>
-      <g transform="translate(1196,658)"><g class="bfly-a" style="animation-duration:17.9s;animation-delay:-9.2s"><g class="wing-flap" style="animation-duration:0.34s;animation-delay:-9.2s"><ellipse cx="-1.6" cy="0" rx="1.8" ry="1.05" fill="#fbcfe8" opacity="0.92" transform="rotate(-18 -1.6 0)"/><ellipse cx="1.6" cy="0" rx="1.8" ry="1.05" fill="#fbcfe8" opacity="0.92" transform="rotate(18 1.6 0)"/></g></g></g>
+    <g id="garden-butterflies" opacity="1">
+      <g transform="translate(92,476) scale(1.12)"><g class="bfly-a" style="animation-duration:19.3s;animation-delay:-2.7s"><g class="wing-flap" style="animation-duration:0.25s;animation-delay:-2.7s"><g opacity="0.93"><ellipse cx="-1.15" cy="0.72" rx="1.20" ry="0.78" fill="#e6c32e" transform="rotate(16 -1.15 0.72)"/><ellipse cx="1.15" cy="0.72" rx="1.20" ry="0.78" fill="#e6c32e" transform="rotate(-16 1.15 0.72)"/><ellipse cx="-1.55" cy="-0.45" rx="1.75" ry="0.95" fill="#f5e056" transform="rotate(-22 -1.55 -0.45)"/><ellipse cx="1.55" cy="-0.45" rx="1.75" ry="0.95" fill="#f5e056" transform="rotate(22 1.55 -0.45)"/><ellipse cx="0" cy="0.1" rx="0.32" ry="1.25" fill="#2e2a25"/></g></g></g></g>
+      <g transform="translate(236,434) scale(0.68)"><g class="bfly-d" style="animation-duration:37.9s;animation-delay:-18.4s"><g class="wing-flap" style="animation-duration:0.38s;animation-delay:-18.4s"><g opacity="0.93"><ellipse cx="-1.15" cy="0.72" rx="1.20" ry="0.78" fill="#f0f0e6" transform="rotate(16 -1.15 0.72)"/><ellipse cx="1.15" cy="0.72" rx="1.20" ry="0.78" fill="#f0f0e6" transform="rotate(-16 1.15 0.72)"/><ellipse cx="-1.55" cy="-0.45" rx="1.75" ry="0.95" fill="#fbfbf5" transform="rotate(-22 -1.55 -0.45)"/><ellipse cx="1.55" cy="-0.45" rx="1.75" ry="0.95" fill="#fbfbf5" transform="rotate(22 1.55 -0.45)"/><circle cx="-2.85" cy="-0.92" r="0.45" fill="#4c524a" opacity="0.74"/><circle cx="2.85" cy="-0.92" r="0.45" fill="#4c524a" opacity="0.74"/><ellipse cx="0" cy="0.1" rx="0.32" ry="1.25" fill="#2e2a25"/></g></g></g></g>
+      <g transform="translate(528,466) scale(0.72)"><g class="bfly-d" style="animation-duration:43.7s;animation-delay:-31.2s"><g class="wing-flap" style="animation-duration:0.37s;animation-delay:-31.2s"><g opacity="0.93"><ellipse cx="-1.15" cy="0.72" rx="1.20" ry="0.78" fill="#5aa4e6" transform="rotate(16 -1.15 0.72)"/><ellipse cx="1.15" cy="0.72" rx="1.20" ry="0.78" fill="#5aa4e6" transform="rotate(-16 1.15 0.72)"/><ellipse cx="-1.55" cy="-0.45" rx="1.75" ry="0.95" fill="#8ec8f6" transform="rotate(-22 -1.55 -0.45)"/><ellipse cx="1.55" cy="-0.45" rx="1.75" ry="0.95" fill="#8ec8f6" transform="rotate(22 1.55 -0.45)"/><ellipse cx="0" cy="0.1" rx="0.32" ry="1.25" fill="#2e2a25"/></g></g></g></g>
+      <g transform="translate(726,568) scale(0.94)"><g class="bfly-c" style="animation-duration:23.9s;animation-delay:-5.8s"><g class="wing-flap" style="animation-duration:0.29s;animation-delay:-5.8s"><g opacity="0.93"><ellipse cx="-1.15" cy="0.72" rx="1.20" ry="0.78" fill="#e6c32e" transform="rotate(16 -1.15 0.72)"/><ellipse cx="1.15" cy="0.72" rx="1.20" ry="0.78" fill="#e6c32e" transform="rotate(-16 1.15 0.72)"/><ellipse cx="-1.55" cy="-0.45" rx="1.75" ry="0.95" fill="#f5e056" transform="rotate(-22 -1.55 -0.45)"/><ellipse cx="1.55" cy="-0.45" rx="1.75" ry="0.95" fill="#f5e056" transform="rotate(22 1.55 -0.45)"/><ellipse cx="0" cy="0.1" rx="0.32" ry="1.25" fill="#2e2a25"/></g></g></g></g>
+      <g transform="translate(764,582) scale(0.88)"><g class="bfly-a" style="animation-duration:29.3s;animation-delay:-8.1s"><g class="wing-flap" style="animation-duration:0.31s;animation-delay:-8.1s"><g opacity="0.93"><ellipse cx="-1.15" cy="0.72" rx="1.20" ry="0.78" fill="#5aa4e6" transform="rotate(16 -1.15 0.72)"/><ellipse cx="1.15" cy="0.72" rx="1.20" ry="0.78" fill="#5aa4e6" transform="rotate(-16 1.15 0.72)"/><ellipse cx="-1.55" cy="-0.45" rx="1.75" ry="0.95" fill="#8ec8f6" transform="rotate(-22 -1.55 -0.45)"/><ellipse cx="1.55" cy="-0.45" rx="1.75" ry="0.95" fill="#8ec8f6" transform="rotate(22 1.55 -0.45)"/><ellipse cx="0" cy="0.1" rx="0.32" ry="1.25" fill="#2e2a25"/></g></g></g></g>
+      <g transform="translate(798,562) scale(0.92)"><g class="bfly-b" style="animation-duration:31.7s;animation-delay:-11.4s"><g class="wing-flap" style="animation-duration:0.30s;animation-delay:-11.4s"><g opacity="0.93"><ellipse cx="-1.15" cy="0.72" rx="1.20" ry="0.78" fill="#f0f0e6" transform="rotate(16 -1.15 0.72)"/><ellipse cx="1.15" cy="0.72" rx="1.20" ry="0.78" fill="#f0f0e6" transform="rotate(-16 1.15 0.72)"/><ellipse cx="-1.55" cy="-0.45" rx="1.75" ry="0.95" fill="#fbfbf5" transform="rotate(-22 -1.55 -0.45)"/><ellipse cx="1.55" cy="-0.45" rx="1.75" ry="0.95" fill="#fbfbf5" transform="rotate(22 1.55 -0.45)"/><circle cx="-2.85" cy="-0.92" r="0.45" fill="#4c524a" opacity="0.74"/><circle cx="2.85" cy="-0.92" r="0.45" fill="#4c524a" opacity="0.74"/><ellipse cx="0" cy="0.1" rx="0.32" ry="1.25" fill="#2e2a25"/></g></g></g></g>
+      <g transform="translate(1018,608) scale(1.18)"><g class="bfly-b" style="animation-duration:26.9s;animation-delay:-15.3s"><g class="wing-flap" style="animation-duration:0.26s;animation-delay:-15.3s"><g opacity="0.93"><ellipse cx="-1.15" cy="0.72" rx="1.20" ry="0.78" fill="#c95724" transform="rotate(16 -1.15 0.72)"/><ellipse cx="1.15" cy="0.72" rx="1.20" ry="0.78" fill="#c95724" transform="rotate(-16 1.15 0.72)"/><ellipse cx="-1.55" cy="-0.45" rx="1.75" ry="0.95" fill="#e8843c" transform="rotate(-22 -1.55 -0.45)"/><ellipse cx="1.55" cy="-0.45" rx="1.75" ry="0.95" fill="#e8843c" transform="rotate(22 1.55 -0.45)"/><circle cx="-2.85" cy="-0.92" r="0.45" fill="#4a2a18" opacity="0.74"/><circle cx="2.85" cy="-0.92" r="0.45" fill="#4a2a18" opacity="0.74"/><ellipse cx="0" cy="0.1" rx="0.32" ry="1.25" fill="#2e2a25"/></g></g></g></g>
+      <g transform="translate(1184,654) scale(1.08)"><g class="bfly-c" style="animation-duration:34.1s;animation-delay:-22.6s"><g class="wing-flap" style="animation-duration:0.27s;animation-delay:-22.6s"><g opacity="0.93"><ellipse cx="-1.15" cy="0.72" rx="1.20" ry="0.78" fill="#c95724" transform="rotate(16 -1.15 0.72)"/><ellipse cx="1.15" cy="0.72" rx="1.20" ry="0.78" fill="#c95724" transform="rotate(-16 1.15 0.72)"/><ellipse cx="-1.55" cy="-0.45" rx="1.75" ry="0.95" fill="#e8843c" transform="rotate(-22 -1.55 -0.45)"/><ellipse cx="1.55" cy="-0.45" rx="1.75" ry="0.95" fill="#e8843c" transform="rotate(22 1.55 -0.45)"/><circle cx="-2.85" cy="-0.92" r="0.45" fill="#4a2a18" opacity="0.74"/><circle cx="2.85" cy="-0.92" r="0.45" fill="#4a2a18" opacity="0.74"/><ellipse cx="0" cy="0.1" rx="0.32" ry="1.25" fill="#2e2a25"/></g></g></g></g>
     </g>
   </g>
 

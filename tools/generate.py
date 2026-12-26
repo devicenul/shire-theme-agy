@@ -305,25 +305,48 @@ def build_fireflies() -> str:
 
 
 def build_butterflies(is_home: bool) -> str:
-    """Very, very tiny butterflies flitting gently between garden flower patches (Light mode)."""
-    # (x, y, color, path_cls, path_dur, delay, flap_dur)
+    """Tiny Shire butterflies in 4 distinct species with two-tone wings, staggered group cycles, and depth parallax (Light mode)."""
+    species = {
+        # (forewing, hindwing, tip_color_or_None)
+        "brimstone": ("#f5e056", "#e6c32e", None),
+        "cabbage_white": ("#fbfbf5", "#f0f0e6", "#4c524a"),
+        "common_blue": ("#8ec8f6", "#5aa4e6", None),
+        "tortoiseshell": ("#e8843c", "#c95724", "#4a2a18"),
+    }
+    # (x, y, species_key, scale, path_cls, path_dur, delay, flap_dur)
+    # Mix of distant hill-ridge solos (0.65-0.75x), a loose meadow trio, and foreground garden butterflies (1.05-1.20x)
     flies = [
-        (96, 468, "#fde047", "bfly-a", 14.7, -2.3, 0.27),
-        (228, 456, "#fed7aa", "bfly-b", 19.3, -7.8, 0.31),
-        (742, 572, "#fef08a", "bfly-a", 16.1, -11.4, 0.29),
-        (964, 588, "#bae6fd", "bfly-b", 22.7, -4.9, 0.37),
-        (1196, 658, "#fbcfe8", "bfly-a", 17.9, -9.2, 0.34),
+        (92, 476, "brimstone", 1.12, "bfly-a", 19.3, -2.7, 0.25),
+        (236, 434, "cabbage_white", 0.68, "bfly-d", 37.9, -18.4, 0.38),
+        (528, 466, "common_blue", 0.72, "bfly-d", 43.7, -31.2, 0.37),
+        (726, 568, "brimstone", 0.94, "bfly-c", 23.9, -5.8, 0.29),
+        (764, 582, "common_blue", 0.88, "bfly-a", 29.3, -8.1, 0.31),
+        (798, 562, "cabbage_white", 0.92, "bfly-b", 31.7, -11.4, 0.30),
+        (1018, 608, "tortoiseshell", 1.18, "bfly-b", 26.9, -15.3, 0.26),
+        (1184, 654, "tortoiseshell", 1.08, "bfly-c", 34.1, -22.6, 0.27),
     ]
-    active = flies if is_home else [flies[0], flies[3]]
+    active = flies if is_home else [flies[0], flies[4], flies[6]]
     out = []
-    for x, y, col, cls, dur, delay, flap_dur in active:
+    for x, y, sp_key, sc, cls, dur, delay, flap_dur in active:
+        fore, hind, tip = species[sp_key]
+        tips_xml = (
+            f'<circle cx="-2.85" cy="-0.92" r="0.45" fill="{tip}" opacity="0.74"/>'
+            f'<circle cx="2.85" cy="-0.92" r="0.45" fill="{tip}" opacity="0.74"/>'
+            if tip
+            else ""
+        )
         out.append(
-            f'<g transform="translate({x},{y})">'
+            f'<g transform="translate({x},{y}) scale({sc:.2f})">'
             f'<g class="{cls}" style="animation-duration:{dur:.1f}s;animation-delay:{delay:.1f}s">'
             f'<g class="wing-flap" style="animation-duration:{flap_dur:.2f}s;animation-delay:{delay:.1f}s">'
-            f'<ellipse cx="-1.6" cy="0" rx="1.8" ry="1.05" fill="{col}" opacity="0.92" transform="rotate(-18 -1.6 0)"/>'
-            f'<ellipse cx="1.6" cy="0" rx="1.8" ry="1.05" fill="{col}" opacity="0.92" transform="rotate(18 1.6 0)"/>'
-            f"</g></g></g>"
+            f'<g opacity="0.93">'
+            f'<ellipse cx="-1.15" cy="0.72" rx="1.20" ry="0.78" fill="{hind}" transform="rotate(16 -1.15 0.72)"/>'
+            f'<ellipse cx="1.15" cy="0.72" rx="1.20" ry="0.78" fill="{hind}" transform="rotate(-16 1.15 0.72)"/>'
+            f'<ellipse cx="-1.55" cy="-0.45" rx="1.75" ry="0.95" fill="{fore}" transform="rotate(-22 -1.55 -0.45)"/>'
+            f'<ellipse cx="1.55" cy="-0.45" rx="1.75" ry="0.95" fill="{fore}" transform="rotate(22 1.55 -0.45)"/>'
+            f"{tips_xml}"
+            f'<ellipse cx="0" cy="0.1" rx="0.32" ry="1.25" fill="#2e2a25"/>'
+            f"</g></g></g></g>"
         )
     return "\n      ".join(out)
 
@@ -560,33 +583,54 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
     .cloud-2 { animation: cloudFloat 167s linear infinite -92s; }
     .cloud-3 { animation: cloudFloat 151s linear infinite -130s; }
 
-    /* Tiny Garden Butterflies (Light) with gentle banking + glide pauses */
+    /* Tiny Garden Butterflies (Light) with staggered quiet stretches, banking and glide pauses */
     @keyframes bflyPathA {
-      0%, 100% { transform: translate(0px, 0px) rotate(-4deg); }
-      20% { transform: translate(18px, -11px) rotate(9deg); }
-      45% { transform: translate(38px, -3px) rotate(-7deg); }
-      70% { transform: translate(22px, -16px) rotate(6deg); }
-      88% { transform: translate(6px, -7px) rotate(-6deg); }
+      0%, 6% { transform: translate(-10px, 6px) rotate(-6deg); opacity: 0; }
+      14% { transform: translate(4px, -4px) rotate(8deg); opacity: 0.96; }
+      28% { transform: translate(24px, -14px) rotate(-7deg); opacity: 1; }
+      44% { transform: translate(44px, -5px) rotate(9deg); opacity: 0.96; }
+      56% { transform: translate(56px, -16px) rotate(-5deg); opacity: 0.85; }
+      64%, 100% { transform: translate(68px, -22px) rotate(4deg); opacity: 0; }
     }
     @keyframes bflyPathB {
-      0%, 100% { transform: translate(0px, 0px) rotate(5deg); }
-      25% { transform: translate(-20px, -12px) rotate(-9deg); }
-      55% { transform: translate(-34px, -4px) rotate(7deg); }
-      80% { transform: translate(-12px, -15px) rotate(-5deg); }
+      0%, 10% { transform: translate(12px, 5px) rotate(6deg); opacity: 0; }
+      18% { transform: translate(-4px, -5px) rotate(-9deg); opacity: 0.95; }
+      35% { transform: translate(-26px, -15px) rotate(7deg); opacity: 1; }
+      50% { transform: translate(-42px, -4px) rotate(-8deg); opacity: 0.92; }
+      60% { transform: translate(-28px, -18px) rotate(5deg); opacity: 0.80; }
+      68%, 100% { transform: translate(-18px, -26px) rotate(-4deg); opacity: 0; }
+    }
+    @keyframes bflyPathC {
+      0%, 16% { transform: translate(-6px, 8px) rotate(-4deg); opacity: 0; }
+      24% { transform: translate(10px, -6px) rotate(10deg); opacity: 0.94; }
+      38% { transform: translate(28px, -12px) rotate(-8deg); opacity: 1; }
+      52% { transform: translate(14px, -2px) rotate(7deg); opacity: 0.95; }
+      64% { transform: translate(-4px, -14px) rotate(-6deg); opacity: 0.82; }
+      72%, 100% { transform: translate(-16px, -20px) rotate(3deg); opacity: 0; }
+    }
+    @keyframes bflyPathD {
+      0%, 20% { transform: translate(0px, 4px) rotate(4deg); opacity: 0; }
+      30% { transform: translate(16px, -7px) rotate(-7deg); opacity: 0.88; }
+      48% { transform: translate(34px, -11px) rotate(6deg); opacity: 0.92; }
+      62% { transform: translate(48px, -4px) rotate(-5deg); opacity: 0.78; }
+      70%, 100% { transform: translate(60px, -10px) rotate(3deg); opacity: 0; }
     }
     @keyframes wingFlap {
       0%, 18%, 100% { transform: scaleX(1); }
       52% { transform: scaleX(0.32); }
       78% { transform: scaleX(0.96); }
     }
-    .bfly-a { animation: bflyPathA 16.1s ease-in-out infinite; }
-    .bfly-b { animation: bflyPathB 19.3s ease-in-out infinite; }
+    .bfly-a { transform-box: fill-box; transform-origin: center; animation: bflyPathA 19.3s ease-in-out infinite; }
+    .bfly-b { transform-box: fill-box; transform-origin: center; animation: bflyPathB 26.9s ease-in-out infinite; }
+    .bfly-c { transform-box: fill-box; transform-origin: center; animation: bflyPathC 23.9s ease-in-out infinite; }
+    .bfly-d { transform-box: fill-box; transform-origin: center; animation: bflyPathD 37.9s ease-in-out infinite; }
     .wing-flap { transform-box: fill-box; transform-origin: center; animation: wingFlap 0.31s ease-in-out infinite; }"""
         )
         reduced_parts.extend([
             "      .cloud-1 { transform: translateX(180px); opacity: 0.86; }",
             "      .cloud-2 { transform: translateX(780px); opacity: 0.80; }",
             "      .cloud-3 { transform: translateX(1060px); opacity: 0.72; }",
+            "      .bfly-a, .bfly-b, .bfly-c, .bfly-d { opacity: 0.65; }",
         ])
     else:
         style_parts.append(
@@ -787,9 +831,10 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
         </g>
       </g>
     </g>"""
+        bfly_op = "1" if is_home else "0.75"
         terrain_fx = f"""
     <!-- 6. Very Tiny Butterflies Flitting Between Garden Flower Patches -->
-    <g id="garden-butterflies">
+    <g id="garden-butterflies" opacity="{bfly_op}">
       {butterflies_xml}
     </g>"""
 
