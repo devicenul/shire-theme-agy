@@ -36,19 +36,19 @@ THEME_LIGHT = {
         "primary": "#296339",
         "primaryForeground": "#f7f5ef",
         "codeForeground": "#6e4209",
-        "sidebar": "#e6e0d3",
-        "card": "#e9e3d7",
+        "sidebar": "#d9d1c0",
+        "card": "#faf8f3",
         "homeGlow": "#68a64c26",
-        "border": "#36453024",
-        "cardBorder": "#3645302e",
+        "border": "#3645303d",
+        "cardBorder": "#3645304d",
         "link": "#165482",
         "success": "#1f6135",
         "warning": "#8a5200",
         "error": "#a82c24",
-        "sidebarStrong": "#dcd5c6",
-        "cardStrong": "#e1dacb",
-        "borderStrong": "#2a38254a",
-        "cardBorderStrong": "#2a382559",
+        "sidebarStrong": "#cbc2ae",
+        "cardStrong": "#f1ede4",
+        "borderStrong": "#2a382561",
+        "cardBorderStrong": "#2a382573",
     },
     "syntax": {
         "comment": "#53604e",
@@ -137,7 +137,7 @@ THEME_DARK = {
         "chat": {
             "src": "assets/shire-dark-chat.svg",
             "rendering": "auto",
-            "opacity": 0.62,
+            "opacity": 0.74,
         },
     },
 }
@@ -200,29 +200,44 @@ def check_wcag(theme: dict) -> bool:
 
 
 def build_chimney_smoke(is_dark: bool, is_home: bool) -> str:
-    """Occasional, pseudo-random puffs of woodsmoke drifting from the 5 Hobbit-hole chimneys."""
-    chimneys = [
-        # (x, y, scale, cycle_s, delay_s, drift_cls, puff_count)
-        (38, 358, 1.05, 23.9, -2.3, "smoke-puff-a", 3),
-        (432, 392, 0.78, 31.3, -14.7, "smoke-puff-b", 2),
-        (576, 412, 0.64, 37.1, -26.5, "smoke-puff-c", 2),
-        (934, 456, 0.72, 29.7, -8.4, "smoke-puff-b", 3),
-        (1054, 438, 1.15, 19.3, -11.9, "smoke-puff-a", 3),
-    ]
-    fill = "#bcccd9" if is_dark else "#f8fafc"
-    if is_home:
-        base_op = "0.45" if is_dark else "0.66"
+    """Cozy woodsmoke drifting lazily from the 5 Hobbit-hole chimneys."""
+    if is_dark:
+        chimneys = [
+            # (x, y, scale, cycle_s, delay_s, drift_cls, puff_count)
+            (38, 358, 1.05, 23.9, -2.3, "smoke-puff-a", 3),
+            (432, 392, 0.78, 31.3, -14.7, "smoke-puff-b", 2),
+            (576, 412, 0.64, 37.1, -26.5, "smoke-puff-c", 2),
+            (934, 456, 0.72, 29.7, -8.4, "smoke-puff-b", 3),
+            (1054, 438, 1.15, 19.3, -11.9, "smoke-puff-a", 3),
+        ]
+        fill = "#bcccd9"
+        base_op = "0.48" if is_home else "0.34"
     else:
-        base_op = "0.32" if is_dark else "0.48"
+        chimneys = [
+            # Continuous gentle Hobbiton woodsmoke in daylight (coprime 13.7–21.1s cycles)
+            (38, 358, 1.12, 15.7, -2.3, "smoke-puff-a", 4),
+            (432, 392, 0.88, 17.9, -6.7, "smoke-puff-b", 3),
+            (576, 412, 0.76, 21.1, -11.5, "smoke-puff-c", 3),
+            (934, 456, 0.84, 16.3, -4.4, "smoke-puff-b", 3),
+            (1054, 438, 1.24, 13.7, -1.9, "smoke-puff-a", 4),
+        ]
+        fill = "#ffffff"
+        base_op = "0.88" if is_home else "0.68"
     parts = []
     for idx, (cx, cy, sc, dur, delay, cls, count) in enumerate(chimneys):
-        n_puffs = count if is_home else max(1, count - 1)
+        n_puffs = count if is_home else max(2, count - 1)
         puffs = []
         for p in range(n_puffs):
-            p_delay = delay - (p * (1.35 + (idx % 3) * 0.35))
-            r = 5.2 + p * 1.25
+            if is_dark:
+                p_delay = delay - (p * (1.35 + (idx % 3) * 0.35))
+                r = 5.2 + p * 1.25
+            else:
+                # Evenly stagger puffs across the cycle so chimneys always emit a gentle curling trail
+                p_delay = delay - (p * (dur / n_puffs))
+                r = 6.2 + (p % 3) * 1.35
+            static_cls = " smoke-static" if p == 0 else ""
             puffs.append(
-                f'<circle cx="0" cy="0" r="{r:.1f}" fill="{fill}" class="{cls}" '
+                f'<circle cx="0" cy="0" r="{r:.1f}" fill="{fill}" class="{cls}{static_cls}" '
                 f'style="animation-duration:{dur:.1f}s;animation-delay:{p_delay:.2f}s"/>'
             )
         parts.append(
@@ -236,16 +251,16 @@ def build_chimney_smoke(is_dark: bool, is_home: bool) -> str:
 def build_twinkling_stars(is_home: bool) -> str:
     """Scattered pinprick stars across the cloudless Shire night sky."""
     stars = [
-        (58, 42, 1.2, 4.3, -0.5), (122, 86, 1.0, 5.7, -2.1), (186, 34, 1.3, 6.2, -4.0),
-        (248, 118, 0.9, 4.9, -1.4), (305, 62, 1.1, 7.1, -3.2), (368, 28, 1.4, 5.3, -0.8),
-        (422, 95, 1.0, 6.5, -5.1), (478, 52, 1.2, 4.7, -2.6), (534, 148, 0.9, 5.9, -1.1),
-        (590, 38, 1.3, 6.8, -3.9), (642, 108, 1.0, 4.5, -2.0), (698, 66, 1.1, 7.4, -4.7),
-        (752, 26, 1.2, 5.1, -1.8), (804, 134, 0.9, 6.0, -3.5), (846, 78, 1.1, 4.8, -0.3),
-        (1038, 46, 1.3, 5.6, -2.9), (1094, 112, 1.0, 6.7, -4.2), (1148, 36, 1.2, 4.4, -1.6),
-        (1204, 88, 1.1, 7.0, -5.5), (1262, 54, 1.3, 5.2, -0.9), (1308, 128, 0.9, 6.3, -3.1),
-        (88, 168, 0.9, 5.8, -2.4), (218, 186, 1.0, 6.4, -4.5), (392, 178, 0.9, 5.0, -1.3),
-        (556, 214, 0.85, 6.9, -3.7), (724, 198, 0.95, 4.6, -0.7), (1012, 206, 0.9, 5.4, -2.8),
-        (1176, 192, 1.0, 6.1, -4.9), (1288, 224, 0.85, 4.9, -1.5),
+        (58, 42, 1.2, 7.3, -0.5), (122, 86, 1.0, 9.7, -2.1), (186, 34, 1.3, 10.9, -4.0),
+        (248, 118, 0.9, 8.3, -1.4), (305, 62, 1.1, 12.1, -3.2), (368, 28, 1.4, 9.1, -0.8),
+        (422, 95, 1.0, 11.3, -5.1), (478, 52, 1.2, 7.9, -2.6), (534, 148, 0.9, 10.3, -1.1),
+        (590, 38, 1.3, 11.7, -3.9), (642, 108, 1.0, 7.7, -2.0), (698, 66, 1.1, 12.7, -4.7),
+        (752, 26, 1.2, 8.9, -1.8), (804, 134, 0.9, 10.1, -3.5), (846, 78, 1.1, 8.1, -0.3),
+        (1038, 46, 1.3, 9.5, -2.9), (1094, 112, 1.0, 11.5, -4.2), (1148, 36, 1.2, 7.5, -1.6),
+        (1204, 88, 1.1, 12.3, -5.5), (1262, 54, 1.3, 8.7, -0.9), (1308, 128, 0.9, 10.7, -3.1),
+        (88, 168, 0.9, 9.9, -2.4), (218, 186, 1.0, 11.1, -4.5), (392, 178, 0.9, 8.5, -1.3),
+        (556, 214, 0.85, 11.9, -3.7), (724, 198, 0.95, 7.9, -0.7), (1012, 206, 0.9, 9.3, -2.8),
+        (1176, 192, 1.0, 10.5, -4.9), (1288, 224, 0.85, 8.3, -1.5),
     ]
     active = stars if is_home else stars[::2]
     out = []
@@ -284,7 +299,7 @@ def build_hearth_windows() -> str:
 
 
 def build_fireflies() -> str:
-    """Faint warm golden-green fireflies drifting over the lower Hobbiton meadow (Dark Home)."""
+    """Faint warm golden-green fireflies drifting over the lower Hobbiton meadow (Dark mode)."""
     flies = [
         # (x, y, r, dur, delay, cls)
         (210, 586, 1.5, 11.3, -2.4, "ffly-a"),
@@ -304,34 +319,32 @@ def build_fireflies() -> str:
     return "\n      ".join(out)
 
 
-def build_butterflies(is_home: bool) -> str:
-    """Tiny Shire butterflies in 4 distinct species with two-tone wings, staggered group cycles, and depth parallax (Light mode)."""
+def build_butterflies() -> str:
+    """Tiny muted Shire butterflies in 4 naturalistic species with staggered cycles and depth parallax (Light mode)."""
     species = {
-        # (forewing, hindwing, tip_color_or_None)
-        "brimstone": ("#f5e056", "#e6c32e", None),
-        "cabbage_white": ("#fbfbf5", "#f0f0e6", "#4c524a"),
-        "common_blue": ("#8ec8f6", "#5aa4e6", None),
-        "tortoiseshell": ("#e8843c", "#c95724", "#4a2a18"),
+        # (forewing, hindwing, tip_color_or_None) — muted, naturalistic tones (never bright/cartoonish)
+        "brimstone": ("#ddd07e", "#c9b864", None),
+        "cabbage_white": ("#eceae0", "#dedbd0", "#5b6159"),
+        "common_blue": ("#93b4cc", "#7498b3", None),
+        "tortoiseshell": ("#c98352", "#a86239", "#4f3728"),
     }
     # (x, y, species_key, scale, path_cls, path_dur, delay, flap_dur)
-    # Mix of distant hill-ridge solos (0.65-0.75x), a loose meadow trio, and foreground garden butterflies (1.05-1.20x)
     flies = [
-        (92, 476, "brimstone", 1.12, "bfly-a", 19.3, -2.7, 0.25),
-        (236, 434, "cabbage_white", 0.68, "bfly-d", 37.9, -18.4, 0.38),
-        (528, 466, "common_blue", 0.72, "bfly-d", 43.7, -31.2, 0.37),
-        (726, 568, "brimstone", 0.94, "bfly-c", 23.9, -5.8, 0.29),
-        (764, 582, "common_blue", 0.88, "bfly-a", 29.3, -8.1, 0.31),
-        (798, 562, "cabbage_white", 0.92, "bfly-b", 31.7, -11.4, 0.30),
-        (1018, 608, "tortoiseshell", 1.18, "bfly-b", 26.9, -15.3, 0.26),
-        (1184, 654, "tortoiseshell", 1.08, "bfly-c", 34.1, -22.6, 0.27),
+        (92, 476, "brimstone", 1.42, "bfly-a", 19.3, -2.7, 0.28),
+        (236, 434, "cabbage_white", 0.92, "bfly-d", 37.9, -18.4, 0.40),
+        (528, 466, "common_blue", 0.96, "bfly-d", 43.7, -31.2, 0.39),
+        (726, 568, "brimstone", 1.24, "bfly-c", 23.9, -5.8, 0.32),
+        (764, 582, "common_blue", 1.18, "bfly-a", 29.3, -8.1, 0.34),
+        (798, 562, "cabbage_white", 1.22, "bfly-b", 31.7, -11.4, 0.33),
+        (1018, 608, "tortoiseshell", 1.46, "bfly-b", 26.9, -15.3, 0.29),
+        (1184, 654, "tortoiseshell", 1.36, "bfly-c", 34.1, -22.6, 0.30),
     ]
-    active = flies if is_home else [flies[0], flies[4], flies[6]]
     out = []
-    for x, y, sp_key, sc, cls, dur, delay, flap_dur in active:
+    for x, y, sp_key, sc, cls, dur, delay, flap_dur in flies:
         fore, hind, tip = species[sp_key]
         tips_xml = (
-            f'<circle cx="-2.85" cy="-0.92" r="0.45" fill="{tip}" opacity="0.74"/>'
-            f'<circle cx="2.85" cy="-0.92" r="0.45" fill="{tip}" opacity="0.74"/>'
+            f'<circle cx="-2.85" cy="-0.92" r="0.45" fill="{tip}" opacity="0.62"/>'
+            f'<circle cx="2.85" cy="-0.92" r="0.45" fill="{tip}" opacity="0.62"/>'
             if tip
             else ""
         )
@@ -339,38 +352,38 @@ def build_butterflies(is_home: bool) -> str:
             f'<g transform="translate({x},{y}) scale({sc:.2f})">'
             f'<g class="{cls}" style="animation-duration:{dur:.1f}s;animation-delay:{delay:.1f}s">'
             f'<g class="wing-flap" style="animation-duration:{flap_dur:.2f}s;animation-delay:{delay:.1f}s">'
-            f'<g opacity="0.93">'
+            f'<g opacity="0.78">'
             f'<ellipse cx="-1.15" cy="0.72" rx="1.20" ry="0.78" fill="{hind}" transform="rotate(16 -1.15 0.72)"/>'
             f'<ellipse cx="1.15" cy="0.72" rx="1.20" ry="0.78" fill="{hind}" transform="rotate(-16 1.15 0.72)"/>'
             f'<ellipse cx="-1.55" cy="-0.45" rx="1.75" ry="0.95" fill="{fore}" transform="rotate(-22 -1.55 -0.45)"/>'
             f'<ellipse cx="1.55" cy="-0.45" rx="1.75" ry="0.95" fill="{fore}" transform="rotate(22 1.55 -0.45)"/>'
             f"{tips_xml}"
-            f'<ellipse cx="0" cy="0.1" rx="0.32" ry="1.25" fill="#2e2a25"/>'
+            f'<ellipse cx="0" cy="0.1" rx="0.30" ry="1.20" fill="#3a352f"/>'
             f"</g></g></g></g>"
         )
     return "\n      ".join(out)
 
 
 def build_distant_birds(is_home: bool) -> str:
-    """Distant flock of 4 tiny birds gliding peacefully across the far Shire hills (Light mode)."""
+    """Distant flock of 4 tiny atmospheric birds gliding peacefully across the far Shire hills (Light mode)."""
     # (dx, dy, scale, flap_dur, flap_delay)
     flock = [
-        (0, 0, 1.00, 0.89, -0.14),
-        (-18, 9, 0.86, 1.03, -0.52),
-        (-34, -7, 0.78, 0.97, -0.78),
-        (-52, 5, 0.70, 1.13, -0.31),
+        (0, 0, 0.92, 0.89, -0.14),
+        (-18, 9, 0.80, 1.03, -0.52),
+        (-34, -7, 0.72, 0.97, -0.78),
+        (-52, 5, 0.64, 1.13, -0.31),
     ]
     birds_xml = "\n        ".join(
         f'<g transform="translate({dx},{dy}) scale({sc:.2f})">'
-        f'<path d="M -4.2 0.8 Q -2.1 -1.8 0 0 Q 2.1 -1.8 4.2 0.8" fill="none" stroke="#4f5f70" '
-        f'stroke-width="1.15" stroke-linecap="round" class="flock-wing" '
+        f'<path d="M -4.0 0.8 Q -2.0 -1.6 0 0 Q 2.0 -1.6 4.0 0.8" fill="none" stroke="#536270" '
+        f'stroke-width="1.05" stroke-linecap="round" class="flock-wing" '
         f'style="animation-duration:{f_dur:.2f}s;animation-delay:{f_del:.2f}s"/>'
         f"</g>"
         for dx, dy, sc, f_dur, f_del in flock
     )
     calm_cls = '' if is_home else ' class="calm-hide"'
     return (
-        f'<g id="distant-bird-flock"{calm_cls} mask="url(#behindHillMask)" opacity="0.72">\n'
+        f'<g id="distant-bird-flock"{calm_cls} mask="url(#behindHillMask)" opacity="0.56">\n'
         '      <g class="flock-glide">\n'
         f'        {birds_xml}\n'
         '      </g>\n'
@@ -382,63 +395,93 @@ def build_firework(
     fx: int,
     fy: int,
     top_y: int,
-    delay_s: float,
-    cycle_tag: str,
-    c1: str,
-    c2: str,
-    c3: str,
+    slot_tag: str,
     is_dark: bool,
+    variant_idx: int,
 ) -> str:
-    """A single stray firework popping up from behind the hill crest and bursting into curved spark trails."""
+    """A single stray Gandalf firework launching from the cart's position and blooming into asymmetric drooping willow arcs + falling embers."""
     dy = top_y - fy  # negative rise distance
-    op = "0.96" if is_dark else "0.90"
+    op = "0.94" if is_dark else "0.56"
     blend_attr = ' style="mix-blend-mode:screen"' if is_dark else ""
-    hi_spark = "#fff8d6" if is_dark else "#ffe066"
-    mid_dot = "#fffbe6" if is_dark else "#fff0a6"
-    rise_stroke = "#ffd86b" if is_dark else "#ea580c"
-    rise_tip = "#fff7d6" if is_dark else "#fbbf24"
-    # Curved drooping willow/chrysanthemum spark trails + glowing ember tips
-    arcs = [
-        # (ctrl_x, ctrl_y, end_x, end_y, color)
-        (2, -16, 4, -24, c1),
-        (12, -15, 20, -14, c2),
-        (18, -6, 26, 2, c3),
-        (16, 6, 22, 18, c1),
-        (6, 12, 9, 25, c2),
-        (-6, 12, -11, 24, c3),
-        (-16, 5, -24, 15, c1),
-        (-18, -7, -25, -2, c2),
-        (-11, -15, -18, -16, c3),
-        (-3, -15, -6, -22, hi_spark),
-        (9, -8, 14, -4, hi_spark),
-        (-9, -6, -15, 2, hi_spark),
-    ]
-    trails = []
-    for cx, cy, ex, ey, sc in arcs:
-        trails.append(
-            f'<path d="M 0 0 Q {cx} {cy} {ex} {ey}" fill="none" stroke="{sc}" '
-            f'stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1.5 3.2" opacity="0.88"/>'
-            f'<circle cx="{ex}" cy="{ey}" r="1.55" fill="{sc}"/>'
-            f'<circle cx="{cx}" cy="{cy}" r="1.0" fill="{mid_dot}" opacity="0.88"/>'
+    c_gold = "#ffd86b" if is_dark else "#d9822b"
+    c_cream = "#fff4d0" if is_dark else "#f5cf7a"
+    c_amber = "#ff9c4a" if is_dark else "#c86428"
+    c_accent = "#ff7847" if is_dark else "#b84b2c"
+    rise_stroke = "#ffd86b" if is_dark else "#c96f28"
+    rise_tip = "#fff7d6" if is_dark else "#f2c66d"
+
+    # 7-8 asymmetric drooping quadratic willow arcs (44-68px long, gentle parabolic droop — no hairpin loops)
+    if variant_idx == 1:
+        arcs = [
+            # (ctrl_x, ctrl_y, end_x, end_y, color, stroke_w)
+            (22, -26, 48, 8, c_gold, 1.10),
+            (-24, -24, -52, 12, c_cream, 1.05),
+            (32, -14, 62, 22, c_amber, 0.95),
+            (-30, -10, -56, 24, c_gold, 0.95),
+            (12, -28, 28, -6, c_cream, 0.90),
+            (-14, -26, -30, -2, c_accent, 0.90),
+            (18, -4, 34, 30, c_amber, 0.85),
+            (-16, -4, -30, 28, c_gold, 0.85),
+        ]
+    else:
+        arcs = [
+            (-22, -28, -50, 10, c_gold, 1.10),
+            (26, -22, 54, 14, c_cream, 1.05),
+            (-32, -12, -60, 20, c_amber, 0.95),
+            (28, -8, 54, 26, c_gold, 0.95),
+            (-12, -26, -26, -4, c_cream, 0.90),
+            (16, -26, 32, 0, c_accent, 0.90),
+            (-18, -4, -32, 28, c_amber, 0.85),
+        ]
+
+    arc_paths = []
+    ember_dots = []
+    arc_op = "0.78" if is_dark else "0.62"
+    for cx, cy, ex, ey, col, sw in arcs:
+        arc_paths.append(
+            f'<path d="M 0 0 Q {cx} {cy} {ex} {ey}" pathLength="100" fill="none" stroke="{col}" '
+            f'stroke-width="{sw:.2f}" stroke-linecap="round" stroke-dasharray="100" stroke-opacity="{arc_op}" '
+            f'class="fw-arc-{slot_tag}"/>'
         )
-    rays = "\n          ".join(trails)
+        # Falling ember at willow tip (+ subtle halo in Dark mode)
+        if is_dark:
+            ember_dots.append(
+                f'<circle cx="{ex}" cy="{ey}" r="3.6" fill="{col}" opacity="0.30"/>'
+                f'<circle cx="{ex}" cy="{ey}" r="1.45" fill="{c_cream}"/>'
+            )
+        else:
+            ember_dots.append(
+                f'<circle cx="{ex}" cy="{ey}" r="1.35" fill="{col}" opacity="0.88"/>'
+            )
+        # Trailing sparks along the droop (t=0.55 and t=0.80)
+        for t_s, r_s, o_s in ((0.55, 0.85, 0.65), (0.80, 1.05, 0.82)):
+            mt = 1.0 - t_s
+            sx = round(2 * mt * t_s * cx + t_s * t_s * ex, 1)
+            sy = round(2 * mt * t_s * cy + t_s * t_s * ey, 1)
+            ember_dots.append(
+                f'<circle cx="{sx}" cy="{sy}" r="{r_s}" fill="{c_gold}" opacity="{o_s}"/>'
+            )
+
+    arcs_xml = "\n            ".join(arc_paths)
+    embers_xml = "\n            ".join(ember_dots)
+    glow_xml = '<circle cx="0" cy="0" r="24" fill="url(#fwGlow)" class="fw-flash-' + slot_tag + '"/>' if is_dark else ""
     return f"""
       <g opacity="{op}"{blend_attr}>
         <!-- Ascending spark streak from Gandalf's cart behind the hill -->
         <g transform="translate({fx},{fy})">
-          <g class="fw-rise-{cycle_tag}" style="animation-delay:{delay_s:.1f}s;--fw-dy:{dy}px">
-            <line x1="0" y1="0" x2="-3" y2="16" stroke="{rise_stroke}" stroke-width="1.8" stroke-linecap="round"/>
-            <circle cx="0" cy="0" r="2.2" fill="{rise_tip}"/>
+          <g class="fw-rise-{slot_tag}" style="--fw-dy:{dy}px">
+            <line x1="0" y1="0" x2="0.8" y2="16" stroke="{rise_stroke}" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="0" cy="0" r="1.8" fill="{rise_tip}"/>
           </g>
         </g>
-        <!-- Sky burst of curved spark trails -->
+        <!-- Sky burst of asymmetric drooping willow arcs + falling embers -->
         <g transform="translate({fx - 8},{top_y})">
-          <g class="fw-burst-{cycle_tag}" style="animation-delay:{delay_s:.1f}s">
-            <circle cx="0" cy="0" r="28" fill="url(#fwGlow)"/>
-            <g filter="url(#blurTight)">
-              {rays}
-            </g>
-            <circle cx="0" cy="0" r="3.4" fill="{mid_dot}" filter="url(#blurTight)"/>
+          <g class="fw-burst-{slot_tag}">
+            {glow_xml}
+            {arcs_xml}
+          </g>
+          <g class="fw-embers-{slot_tag}">
+            {embers_xml}
           </g>
         </g>
       </g>"""
@@ -453,23 +496,27 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
     stars_xml = build_twinkling_stars(is_home) if is_dark else ""
     hearth_xml = build_hearth_windows() if is_dark else ""
     fireflies_xml = build_fireflies() if is_dark else ""
-    butterflies_xml = "" if is_dark else build_butterflies(is_home)
+    butterflies_xml = build_butterflies() if (not is_dark) else ""
+    calm_cls = '' if is_home else ' class="calm-hide"'
 
     base_bg = "#0d1514" if is_dark else "#efeae0"
-    hat_body = "#637286" if is_dark else "#555f6e"
-    hat_shadow = "#445163" if is_dark else "#3e4654"
-    hat_rim = "#a8c0dc" if is_dark else "#8c96a6"
+    hat_body = "#1b232e" if is_dark else "#596573"
+    hat_shadow = "#131922" if is_dark else "#424d59"
+    hat_rim = "#8fa8c8" if is_dark else "#8c96a6"
     img_filter = "" if is_dark else ' filter="url(#dayRichness)"'
 
     # Conditional <defs> per (variant, surface)
     defs_parts = [
         """    <filter id="smokeBlur" x="-40%" y="-40%" width="180%" height="180%">
       <feGaussianBlur stdDeviation="3.4"/>
-    </filter>
-    <filter id="blurTight" x="-100%" y="-100%" width="300%" height="300%">
-      <feGaussianBlur stdDeviation="1.4"/>
     </filter>"""
     ]
+    if is_dark:
+        defs_parts.append(
+            """    <filter id="blurTight" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="1.4"/>
+    </filter>"""
+        )
     if not is_dark:
         defs_parts.append(
             """    <!-- Filmic midtone richness for Light mode (tames bright sky glare so nothing looks blown out) -->
@@ -480,16 +527,6 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
         <feFuncG type="linear" slope="0.94" intercept="-0.01"/>
         <feFuncB type="linear" slope="0.92" intercept="-0.01"/>
       </feComponentTransfer>
-    </filter>
-    <filter id="happyCloud" x="-25%" y="-35%" width="150%" height="170%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.022" numOctaves="3" seed="14" result="rawNoise"/>
-      <feColorMatrix in="rawNoise" type="matrix"
-        values="0 0 0 0 0
-                0 0 0 0 0
-                0 0 0 0 0
-                3.2 0 0 0 -0.84" result="cloudAlpha"/>
-      <feComposite in="SourceGraphic" in2="cloudAlpha" operator="in" result="textured"/>
-      <feGaussianBlur in="textured" stdDeviation="1.6"/>
     </filter>"""
         )
     defs_parts.append(
@@ -502,12 +539,17 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
     )
     if not is_dark:
         defs_parts.append(
-            """    <!-- Day Cloud Gradient (radial fade so outer edges feather into soft fractal wisps) -->
-    <radialGradient id="dayCloudGrad" cx="50%" cy="42%" r="50%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
-      <stop offset="48%" stop-color="#f7fafd" stop-opacity="0.82"/>
-      <stop offset="78%" stop-color="#e4eff9" stop-opacity="0.38"/>
+            """    <!-- Soft multi-lobe day cloud gradients (zero feTurbulence per-frame cost) -->
+    <radialGradient id="dayCloudGrad" cx="50%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="46%" stop-color="#f7fafd" stop-opacity="0.72"/>
+      <stop offset="76%" stop-color="#e5f0f9" stop-opacity="0.28"/>
       <stop offset="100%" stop-color="#d6e8f7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dayCloudShade" cx="50%" cy="55%" r="50%">
+      <stop offset="0%" stop-color="#dce8f4" stop-opacity="0.56"/>
+      <stop offset="55%" stop-color="#d4e3f2" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#c9dcf0" stop-opacity="0"/>
     </radialGradient>"""
         )
     else:
@@ -538,36 +580,35 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
       <stop offset="0%" stop-color="#fff4a8" stop-opacity="0.65"/>
       <stop offset="45%" stop-color="#d8f078" stop-opacity="0.24"/>
       <stop offset="100%" stop-color="#98c848" stop-opacity="0"/>
-    </radialGradient>"""
-        )
-    defs_parts.append(
-        """    <radialGradient id="fwGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#fff4bf" stop-opacity="0.85"/>
-      <stop offset="45%" stop-color="#ffb84d" stop-opacity="0.35"/>
+    </radialGradient>
+    <radialGradient id="fwGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff4bf" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#ffb84d" stop-opacity="0.26"/>
       <stop offset="100%" stop-color="#ff7a24" stop-opacity="0"/>
     </radialGradient>"""
-    )
+        )
     if is_home:
         defs_parts.append(
             f"""    <linearGradient id="homeBottomFade" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="{base_bg}" stop-opacity="0"/>
-      <stop offset="48%" stop-color="{base_bg}" stop-opacity="0.72"/>
-      <stop offset="84%" stop-color="{base_bg}" stop-opacity="0.98"/>
+      <stop offset="45%" stop-color="{base_bg}" stop-opacity="0.68"/>
+      <stop offset="82%" stop-color="{base_bg}" stop-opacity="0.96"/>
+      <stop offset="96%" stop-color="{base_bg}" stop-opacity="1"/>
       <stop offset="100%" stop-color="{base_bg}" stop-opacity="1"/>
     </linearGradient>"""
         )
     else:
         defs_parts.append(
             f"""    <radialGradient id="chatVignette" cx="50%" cy="48%" r="74%">
-      <stop offset="0%" stop-color="{base_bg}" stop-opacity="{0.28 if is_dark else 0.04}"/>
-      <stop offset="72%" stop-color="{base_bg}" stop-opacity="{0.36 if is_dark else 0.10}"/>
-      <stop offset="100%" stop-color="{base_bg}" stop-opacity="{0.58 if is_dark else 0.22}"/>
+      <stop offset="0%" stop-color="{base_bg}" stop-opacity="{0.12 if is_dark else 0.04}"/>
+      <stop offset="72%" stop-color="{base_bg}" stop-opacity="{0.28 if is_dark else 0.10}"/>
+      <stop offset="100%" stop-color="{base_bg}" stop-opacity="{0.50 if is_dark else 0.22}"/>
     </radialGradient>"""
         )
     defs_xml = "\n".join(defs_parts)
 
     # Conditional <style> per (variant, surface)
-    style_parts = [
+    smoke_css = (
         """    /* Occasional Chimney Smoke Puffs (3 asynchronous S-curve drift patterns) */
     @keyframes smokeDriftA {
       0%, 54% { transform: translate(0px, 0px) scale(0.45); opacity: 0; }
@@ -590,119 +631,139 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
     .smoke-puff-a { animation: smokeDriftA 23.9s ease-out infinite; }
     .smoke-puff-b { animation: smokeDriftB 31.3s ease-out infinite; }
     .smoke-puff-c { animation: smokeDriftC 37.1s ease-out infinite; }"""
-    ]
+        if is_dark
+        else """    /* Cozy Continuous Hobbiton Chimney Woodsmoke (3 asynchronous S-curve drift patterns) */
+    @keyframes smokeDriftA {
+      0% { transform: translate(0px, 0px) scale(0.46); opacity: 0; }
+      16% { transform: translate(8px, -16px) scale(0.95); opacity: 0.86; }
+      54% { transform: translate(24px, -42px) scale(1.65); opacity: 0.48; }
+      84% { transform: translate(18px, -66px) scale(2.15); opacity: 0.16; }
+      100% { transform: translate(28px, -82px) scale(2.45); opacity: 0; }
+    }
+    @keyframes smokeDriftB {
+      0% { transform: translate(0px, 0px) scale(0.44); opacity: 0; }
+      18% { transform: translate(-7px, -15px) scale(0.92); opacity: 0.82; }
+      56% { transform: translate(12px, -38px) scale(1.56); opacity: 0.44; }
+      85% { transform: translate(24px, -60px) scale(2.05); opacity: 0.14; }
+      100% { transform: translate(16px, -74px) scale(2.35); opacity: 0; }
+    }
+    @keyframes smokeDriftC {
+      0% { transform: translate(0px, 0px) scale(0.42); opacity: 0; }
+      20% { transform: translate(12px, -14px) scale(0.88); opacity: 0.78; }
+      58% { transform: translate(26px, -36px) scale(1.48); opacity: 0.40; }
+      86% { transform: translate(20px, -56px) scale(1.92); opacity: 0.12; }
+      100% { transform: translate(30px, -68px) scale(2.20); opacity: 0; }
+    }
+    .smoke-puff-a { animation: smokeDriftA 15.7s ease-out infinite; }
+    .smoke-puff-b { animation: smokeDriftB 17.9s ease-out infinite; }
+    .smoke-puff-c { animation: smokeDriftC 21.1s ease-out infinite; }"""
+    )
+    style_parts = [smoke_css]
 
     reduced_parts = [
         "      * { animation: none !important; }",
         "      .smoke-puff-a, .smoke-puff-b, .smoke-puff-c { opacity: 0; }",
+        "      .smoke-static { transform: translate(10px, -16px) scale(0.92); opacity: 0.50; }",
     ]
 
     if not is_dark:
-        bfly_extra_kf = (
-            """
-    @keyframes bflyPathC {
-      0%, 16% { transform: translate(-6px, 8px) rotate(-4deg); opacity: 0; }
-      24% { transform: translate(10px, -6px) rotate(10deg); opacity: 0.94; }
-      38% { transform: translate(28px, -12px) rotate(-8deg); opacity: 1; }
-      52% { transform: translate(14px, -2px) rotate(7deg); opacity: 0.95; }
-      64% { transform: translate(-4px, -14px) rotate(-6deg); opacity: 0.82; }
-      72%, 100% { transform: translate(-16px, -20px) rotate(3deg); opacity: 0; }
-    }
-    @keyframes bflyPathD {
-      0%, 20% { transform: translate(0px, 4px) rotate(4deg); opacity: 0; }
-      30% { transform: translate(16px, -7px) rotate(-7deg); opacity: 0.88; }
-      48% { transform: translate(34px, -11px) rotate(6deg); opacity: 0.92; }
-      62% { transform: translate(48px, -4px) rotate(-5deg); opacity: 0.78; }
-      70%, 100% { transform: translate(60px, -10px) rotate(3deg); opacity: 0; }
-    }"""
-            if is_home
-            else ""
-        )
-        bfly_extra_cls = (
-            """
-    .bfly-c { transform-box: fill-box; transform-origin: center; animation: bflyPathC 23.9s ease-in-out infinite; }
-    .bfly-d { transform-box: fill-box; transform-origin: center; animation: bflyPathD 37.9s ease-in-out infinite; }"""
-            if is_home
-            else ""
-        )
         style_parts.append(
-            f"""    /* Sparse Happy Clouds (Light) */
-    @keyframes cloudFloat {{
-      0% {{ transform: translateX(-280px); opacity: 0; }}
-      8% {{ opacity: 0.92; }}
-      90% {{ opacity: 0.92; }}
-      100% {{ transform: translateX(1440px); opacity: 0; }}
-    }}
-    .cloud-1 {{ animation: cloudFloat 137s linear infinite -24s; }}
-    .cloud-2 {{ animation: cloudFloat 167s linear infinite -92s; }}
-    .cloud-3 {{ animation: cloudFloat 151s linear infinite -130s; }}
-
-    /* Tiny Garden Butterflies (Light) with staggered quiet stretches, banking and glide pauses */
-    @keyframes bflyPathA {{
-      0%, 6% {{ transform: translate(-10px, 6px) rotate(-6deg); opacity: 0; }}
-      14% {{ transform: translate(4px, -4px) rotate(8deg); opacity: 0.96; }}
-      28% {{ transform: translate(24px, -14px) rotate(-7deg); opacity: 1; }}
-      44% {{ transform: translate(44px, -5px) rotate(9deg); opacity: 0.96; }}
-      56% {{ transform: translate(56px, -16px) rotate(-5deg); opacity: 0.85; }}
-      64%, 100% {{ transform: translate(68px, -22px) rotate(4deg); opacity: 0; }}
-    }}
-    @keyframes bflyPathB {{
-      0%, 10% {{ transform: translate(12px, 5px) rotate(6deg); opacity: 0; }}
-      18% {{ transform: translate(-4px, -5px) rotate(-9deg); opacity: 0.95; }}
-      35% {{ transform: translate(-26px, -15px) rotate(7deg); opacity: 1; }}
-      50% {{ transform: translate(-42px, -4px) rotate(-8deg); opacity: 0.92; }}
-      60% {{ transform: translate(-28px, -18px) rotate(5deg); opacity: 0.80; }}
-      68%, 100% {{ transform: translate(-18px, -26px) rotate(-4deg); opacity: 0; }}
-    }}{bfly_extra_kf}
-    @keyframes wingFlap {{
-      0%, 18%, 100% {{ transform: scaleX(1); }}
-      52% {{ transform: scaleX(0.32); }}
-      78% {{ transform: scaleX(0.96); }}
-    }}
-    .bfly-a {{ transform-box: fill-box; transform-origin: center; animation: bflyPathA 19.3s ease-in-out infinite; }}
-    .bfly-b {{ transform-box: fill-box; transform-origin: center; animation: bflyPathB 26.9s ease-in-out infinite; }}{bfly_extra_cls}
-    .wing-flap {{ transform-box: fill-box; transform-origin: center; animation: wingFlap 0.31s ease-in-out infinite; }}
-
-    /* Distant Flock of Tiny Birds Gliding Across the Far Hills (73s prime cycle, appears ~6.4s after load) */
-    @keyframes flockGlide {{
-      0%, 28% {{ transform: translate(160px, 232px); opacity: 0; }}
-      34% {{ transform: translate(275px, 224px); opacity: 0.88; }}
-      54% {{ transform: translate(625px, 204px); opacity: 0.90; }}
-      70% {{ transform: translate(910px, 192px); opacity: 0.82; }}
-      76%, 100% {{ transform: translate(1040px, 186px); opacity: 0; }}
-    }}
-    @keyframes flockWing {{
-      0%, 100% {{ transform: scaleY(1); }}
-      28% {{ transform: scaleY(0.28); }}
-      56% {{ transform: scaleY(0.95); }}
-      78% {{ transform: scaleY(0.76); }}
-    }}
-    .flock-glide {{ animation: flockGlide 73s linear infinite -14s; }}
-    .flock-wing {{ transform-box: fill-box; transform-origin: center; animation: flockWing 0.97s ease-in-out infinite; }}"""
+            """    /* Sparse Soft Clouds (Light) — off-canvas entry/exit */
+    @keyframes cloudFloat {
+      0% { transform: translateX(-460px); opacity: 0; }
+      5% { opacity: 0.90; }
+      94% { opacity: 0.90; }
+      100% { transform: translateX(1500px); opacity: 0; }
+    }
+    .cloud-1 { animation: cloudFloat 137s linear infinite -24s; }
+    .cloud-2 { animation: cloudFloat 167s linear infinite -92s; }
+    .cloud-3 { animation: cloudFloat 151s linear infinite -130s; }"""
         )
-        bfly_rm_sel = ".bfly-a, .bfly-b, .bfly-c, .bfly-d" if is_home else ".bfly-a, .bfly-b"
         reduced_parts.extend([
             "      .cloud-1 { transform: translateX(180px); opacity: 0.86; }",
             "      .cloud-2 { transform: translateX(780px); opacity: 0.80; }",
             "      .cloud-3 { transform: translateX(1060px); opacity: 0.72; }",
-            f"      {bfly_rm_sel} {{ opacity: 0.65; }}",
+        ])
+        style_parts.append(
+            """    /* Tiny Muted Garden Butterflies (Light mode) */
+    @keyframes bflyPathA {
+      0%, 4% { transform: translate(-10px, 6px) rotate(-6deg); opacity: 0; }
+      12% { transform: translate(4px, -4px) rotate(8deg); opacity: 0.92; }
+      34% { transform: translate(24px, -14px) rotate(-7deg); opacity: 0.96; }
+      58% { transform: translate(44px, -5px) rotate(9deg); opacity: 0.92; }
+      74% { transform: translate(56px, -16px) rotate(-5deg); opacity: 0.78; }
+      84%, 100% { transform: translate(68px, -22px) rotate(4deg); opacity: 0; }
+    }
+    @keyframes bflyPathB {
+      0%, 6% { transform: translate(12px, 5px) rotate(6deg); opacity: 0; }
+      14% { transform: translate(-4px, -5px) rotate(-9deg); opacity: 0.90; }
+      38% { transform: translate(-26px, -15px) rotate(7deg); opacity: 0.95; }
+      60% { transform: translate(-42px, -4px) rotate(-8deg); opacity: 0.88; }
+      76% { transform: translate(-28px, -18px) rotate(5deg); opacity: 0.76; }
+      86%, 100% { transform: translate(-18px, -26px) rotate(-4deg); opacity: 0; }
+    }
+    @keyframes bflyPathC {
+      0%, 8% { transform: translate(-6px, 8px) rotate(-4deg); opacity: 0; }
+      16% { transform: translate(10px, -6px) rotate(10deg); opacity: 0.90; }
+      40% { transform: translate(28px, -12px) rotate(-8deg); opacity: 0.95; }
+      62% { transform: translate(14px, -2px) rotate(7deg); opacity: 0.90; }
+      78% { transform: translate(-4px, -14px) rotate(-6deg); opacity: 0.76; }
+      88%, 100% { transform: translate(-16px, -20px) rotate(3deg); opacity: 0; }
+    }
+    @keyframes bflyPathD {
+      0%, 10% { transform: translate(0px, 4px) rotate(4deg); opacity: 0; }
+      20% { transform: translate(16px, -7px) rotate(-7deg); opacity: 0.84; }
+      48% { transform: translate(34px, -11px) rotate(6deg); opacity: 0.88; }
+      72% { transform: translate(48px, -4px) rotate(-5deg); opacity: 0.76; }
+      86%, 100% { transform: translate(60px, -10px) rotate(3deg); opacity: 0; }
+    }
+    @keyframes wingFlap {
+      0%, 18%, 100% { transform: scaleX(1); }
+      52% { transform: scaleX(0.34); }
+      78% { transform: scaleX(0.96); }
+    }
+    .bfly-a { transform-box: fill-box; transform-origin: center; animation: bflyPathA 19.3s ease-in-out infinite; }
+    .bfly-b { transform-box: fill-box; transform-origin: center; animation: bflyPathB 26.9s ease-in-out infinite; }
+    .bfly-c { transform-box: fill-box; transform-origin: center; animation: bflyPathC 23.9s ease-in-out infinite; }
+    .bfly-d { transform-box: fill-box; transform-origin: center; animation: bflyPathD 37.9s ease-in-out infinite; }
+    .wing-flap { transform-box: fill-box; transform-origin: center; animation: wingFlap 0.32s ease-in-out infinite; }
+
+    /* Distant Flock of Tiny Birds Gliding Across the Far Hills (73s prime cycle) */
+    @keyframes flockGlide {
+      0%, 28% { transform: translate(160px, 232px); opacity: 0; }
+      34% { transform: translate(275px, 224px); opacity: 0.86; }
+      54% { transform: translate(625px, 204px); opacity: 0.88; }
+      70% { transform: translate(910px, 192px); opacity: 0.80; }
+      76%, 100% { transform: translate(1040px, 186px); opacity: 0; }
+    }
+    @keyframes flockWing {
+      0%, 100% { transform: scaleY(1); }
+      28% { transform: scaleY(0.28); }
+      56% { transform: scaleY(0.95); }
+      78% { transform: scaleY(0.76); }
+    }
+    .flock-glide { animation: flockGlide 73s linear infinite -14s; }
+    .flock-wing { transform-box: fill-box; transform-origin: center; animation: flockWing 0.97s ease-in-out infinite; }"""
+        )
+        reduced_parts.extend([
+            "      .bfly-a, .bfly-b, .bfly-c, .bfly-d { opacity: 0.55; }",
             "      .flock-glide { opacity: 0; display: none; }",
         ])
     else:
         style_parts.append(
-            """    /* Night Moon Halo, Asymmetric Twinkling Stars and Hearth Windows */
+            """    /* Night Moon Halo, Calm Twinkling Stars and Hearth Windows */
     @keyframes moonBreathe {
-      0%, 100% { opacity: 0.72; transform: scale(0.97); }
-      50% { opacity: 1; transform: scale(1.05); }
+      0%, 100% { opacity: 0.85; }
+      50% { opacity: 0.97; }
     }
     @keyframes starTwinkle {
-      0%, 100% { opacity: 0.28; transform: scale(0.82); }
-      50% { opacity: 1; transform: scale(1.22); }
+      0%, 100% { opacity: 0.56; }
+      50% { opacity: 0.94; }
     }
     @keyframes starTwinkleB {
-      0%, 100% { opacity: 0.34; transform: scale(0.86); }
-      34% { opacity: 1; transform: scale(1.24); }
-      72% { opacity: 0.22; transform: scale(0.78); }
+      0%, 100% { opacity: 0.62; }
+      34% { opacity: 0.95; }
+      72% { opacity: 0.54; }
     }
     /* 3 independent organic hearth-flicker rhythms so windows never pulse in sync */
     @keyframes hearthFlickerA {
@@ -729,16 +790,16 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
       74% { opacity: 1.00; }
       91% { opacity: 0.64; }
     }
-    .moon-halo { transform-origin: 932px 154px; animation: moonBreathe 13.7s ease-in-out infinite -4.3s; }
-    .star-twinkle { transform-box: fill-box; transform-origin: center; animation: starTwinkle 5.3s ease-in-out infinite; }
-    .star-twinkle-b { transform-box: fill-box; transform-origin: center; animation: starTwinkleB 6.1s ease-in-out infinite; }
+    .moon-halo { animation: moonBreathe 31s ease-in-out infinite -8.3s; }
+    .star-twinkle { animation: starTwinkle 9.1s ease-in-out infinite; }
+    .star-twinkle-b { animation: starTwinkleB 10.7s ease-in-out infinite; }
     .hearth-a { animation: hearthFlickerA 4.3s ease-in-out infinite; }
     .hearth-b { animation: hearthFlickerB 6.7s ease-in-out infinite; }
     .hearth-c { animation: hearthFlickerC 5.9s ease-in-out infinite; }"""
         )
         reduced_parts.extend([
             "      .hearth-a, .hearth-b, .hearth-c { opacity: 0.90; }",
-            "      .star-twinkle, .star-twinkle-b { opacity: 0.8; }",
+            "      .star-twinkle, .star-twinkle-b { opacity: 0.78; }",
         ])
         style_parts.append(
             """    /* Faint Warm Meadow Fireflies (Dark mode) */
@@ -760,84 +821,122 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
         reduced_parts.append("      .ffly-a, .ffly-b { opacity: 0.35; }")
 
     style_parts.append(
-        """    /* Gandalf's Hat Peeking and Bobbing from BEHIND the Rolling Hill Crest */
+        """    /* Rare Easter Egg: Gandalf's Distant Cart and Hat Peeking Behind the Far Hill Crest (168s cycle, visible ~29%) */
     @keyframes gandalfRide {
-      0% { transform: translate(332px, 323px); opacity: 0; }
-      4% { transform: translate(365px, 315px); opacity: 0.96; }
-      14% { transform: translate(448px, 307px); opacity: 0.96; }
-      25% { transform: translate(535px, 320px); opacity: 0.96; }
-      36% { transform: translate(615px, 323px); opacity: 0.96; }
-      48% { transform: translate(705px, 339px); opacity: 0.96; }
-      60% { transform: translate(792px, 342px); opacity: 0.96; }
-      72% { transform: translate(876px, 345px); opacity: 0.96; }
-      84% { transform: translate(962px, 365px); opacity: 0.96; }
-      90%, 100% { transform: translate(1010px, 386px); opacity: 0; }
+      0% { transform: translate(332px, 314px); opacity: 0; }
+      2% { transform: translate(365px, 305px); opacity: 0.92; }
+      6% { transform: translate(448px, 303px); opacity: 0.92; }
+      10% { transform: translate(535px, 313px); opacity: 0.92; }
+      14% { transform: translate(615px, 318px); opacity: 0.92; }
+      18% { transform: translate(705px, 335px); opacity: 0.92; }
+      22% { transform: translate(792px, 337px); opacity: 0.92; }
+      26% { transform: translate(876px, 342px); opacity: 0.92; }
+      29% { transform: translate(962px, 357px); opacity: 0.85; }
+      31%, 100% { transform: translate(1010px, 372px); opacity: 0; }
     }
     @keyframes hatBob {
-      0%, 100% { transform: translateY(0px) rotate(-1.4deg); }
-      17% { transform: translateY(-2.4px) rotate(1.6deg); }
-      38% { transform: translateY(-0.5px) rotate(-0.8deg); }
-      61% { transform: translateY(-2.8px) rotate(2.1deg); }
-      82% { transform: translateY(-0.8px) rotate(-1.9deg); }
+      0%, 100% { transform: translateY(0px) rotate(-0.7deg); }
+      22% { transform: translateY(-1.2px) rotate(0.9deg); }
+      48% { transform: translateY(-0.3px) rotate(-0.5deg); }
+      72% { transform: translateY(-1.4px) rotate(1.0deg); }
     }
-    /* Follow-through flop on Gandalf's slightly bent hat tip, lagged behind the cart bounce */
     @keyframes hatFlop {
-      0%, 100% { transform: rotate(-4.5deg); }
-      19% { transform: rotate(8.5deg); }
-      42% { transform: rotate(-2.5deg); }
-      64% { transform: rotate(10.5deg); }
-      84% { transform: rotate(-6.0deg); }
+      0%, 100% { transform: rotate(-2.0deg); }
+      24% { transform: rotate(3.8deg); }
+      52% { transform: rotate(-1.2deg); }
+      76% { transform: rotate(4.4deg); }
     }
-    .gandalf-ride { animation: gandalfRide 90s linear infinite -6.0s; }
-    .hat-bob { transform-box: fill-box; transform-origin: center bottom; animation: hatBob 2.13s ease-in-out infinite; }
-    .hat-flop { transform-origin: 0.2px -14px; animation: hatFlop 2.13s ease-in-out infinite -0.22s; }
+    .gandalf-ride { animation: gandalfRide 168s linear infinite -10.0s; }
+    .hat-bob { transform-box: fill-box; transform-origin: center bottom; animation: hatBob 3.1s ease-in-out infinite; }
+    .hat-flop { transform-origin: 0.2px -14px; animation: hatFlop 3.1s ease-in-out infinite -0.26s; }
 
-    /* Stray Fireworks Popping from Gandalf's Hidden Cart (coprime 67s and 89s cycles + willow droop) */
-    @keyframes fwRise67 {
-      0%, 91.5% { transform: translate(0px, 0px); opacity: 0; }
-      92.2% { transform: translate(0px, 0px); opacity: 1; }
-      94.5% { transform: translate(-8px, var(--fw-dy)); opacity: 1; }
-      95.0%, 100% { transform: translate(-8px, var(--fw-dy)); opacity: 0; }
+    /* Synced Stray Fireworks Launching from Gandalf's Cart at 8% (x=491) and 20.5% (x=759) of the 168s ride */
+    @keyframes fwRise1 {
+      0%, 7.7% { transform: translate(0px, 0px); opacity: 0; }
+      7.9% { transform: translate(0px, 0px); opacity: 0.95; }
+      8.55% { transform: translate(-8px, var(--fw-dy)); opacity: 0.95; }
+      8.75%, 100% { transform: translate(-8px, var(--fw-dy)); opacity: 0; }
     }
-    @keyframes fwBurst67 {
-      0%, 94.2% { transform: translateY(0px) scale(0.08); opacity: 0; }
-      95.2% { transform: translateY(0px) scale(0.95); opacity: 1; }
-      97.8% { transform: translateY(4px) scale(1.42); opacity: 0.76; }
-      100% { transform: translateY(10px) scale(1.70); opacity: 0; }
+    @keyframes fwBurst1 {
+      0%, 8.45% { transform: translateY(0px); opacity: 0; }
+      8.65% { transform: translateY(0px); opacity: 1; }
+      9.60% { transform: translateY(6px); opacity: 0.82; }
+      10.55%, 100% { transform: translateY(15px); opacity: 0; }
     }
-    @keyframes fwRise89 {
-      0%, 93.5% { transform: translate(0px, 0px); opacity: 0; }
-      94.1% { transform: translate(0px, 0px); opacity: 1; }
-      95.8% { transform: translate(-8px, var(--fw-dy)); opacity: 1; }
-      96.2%, 100% { transform: translate(-8px, var(--fw-dy)); opacity: 0; }
+    @keyframes fwArc1 {
+      0%, 8.45% { stroke-dashoffset: 100; }
+      9.25% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: 0; }
     }
-    @keyframes fwBurst89 {
-      0%, 95.6% { transform: translateY(0px) scale(0.08); opacity: 0; }
-      96.4% { transform: translateY(0px) scale(0.95); opacity: 1; }
-      98.3% { transform: translateY(4px) scale(1.42); opacity: 0.76; }
-      100% { transform: translateY(10px) scale(1.70); opacity: 0; }
+    @keyframes fwFlash1 {
+      0%, 8.45% { opacity: 0; }
+      8.65% { opacity: 0.90; }
+      9.15%, 100% { opacity: 0; }
     }
-    .fw-rise-67 { animation: fwRise67 67s ease-out infinite; }
-    .fw-burst-67 { transform-box: fill-box; transform-origin: center; animation: fwBurst67 67s ease-out infinite; }
-    .fw-rise-89 { animation: fwRise89 89s ease-out infinite; }
-    .fw-burst-89 { transform-box: fill-box; transform-origin: center; animation: fwBurst89 89s ease-out infinite; }"""
+    @keyframes fwEmbers1 {
+      0%, 8.85% { transform: translateY(0px); opacity: 0; }
+      9.20% { transform: translateY(3px); opacity: 0.92; }
+      10.20% { transform: translateY(15px); opacity: 0.45; }
+      10.95%, 100% { transform: translateY(25px); opacity: 0; }
+    }
+    @keyframes fwRise2 {
+      0%, 20.2% { transform: translate(0px, 0px); opacity: 0; }
+      20.4% { transform: translate(0px, 0px); opacity: 0.95; }
+      21.05% { transform: translate(-8px, var(--fw-dy)); opacity: 0.95; }
+      21.25%, 100% { transform: translate(-8px, var(--fw-dy)); opacity: 0; }
+    }
+    @keyframes fwBurst2 {
+      0%, 20.95% { transform: translateY(0px); opacity: 0; }
+      21.15% { transform: translateY(0px); opacity: 1; }
+      22.10% { transform: translateY(6px); opacity: 0.82; }
+      23.05%, 100% { transform: translateY(15px); opacity: 0; }
+    }
+    @keyframes fwArc2 {
+      0%, 20.95% { stroke-dashoffset: 100; }
+      21.75% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes fwFlash2 {
+      0%, 20.95% { opacity: 0; }
+      21.15% { opacity: 0.90; }
+      21.65%, 100% { opacity: 0; }
+    }
+    @keyframes fwEmbers2 {
+      0%, 21.35% { transform: translateY(0px); opacity: 0; }
+      21.70% { transform: translateY(3px); opacity: 0.92; }
+      22.70% { transform: translateY(15px); opacity: 0.45; }
+      23.45%, 100% { transform: translateY(25px); opacity: 0; }
+    }
+    .fw-rise-1 { animation: fwRise1 168s linear infinite -10.0s; }
+    .fw-burst-1 { animation: fwBurst1 168s linear infinite -10.0s; }
+    .fw-arc-1 { animation: fwArc1 168s linear infinite -10.0s; }
+    .fw-flash-1 { animation: fwFlash1 168s linear infinite -10.0s; }
+    .fw-embers-1 { animation: fwEmbers1 168s linear infinite -10.0s; }
+    .fw-rise-2 { animation: fwRise2 168s linear infinite -10.0s; }
+    .fw-burst-2 { animation: fwBurst2 168s linear infinite -10.0s; }
+    .fw-arc-2 { animation: fwArc2 168s linear infinite -10.0s; }
+    .fw-flash-2 { animation: fwFlash2 168s linear infinite -10.0s; }
+    .fw-embers-2 { animation: fwEmbers2 168s linear infinite -10.0s; }"""
     )
     reduced_parts.extend([
-        "      .gandalf-ride { transform: translate(448px, 307px); opacity: 0.92; }",
-        "      .fw-rise-67, .fw-burst-67, .fw-rise-89, .fw-burst-89 { opacity: 0; }",
+        "      .gandalf-ride { opacity: 0; display: none; }",
+        "      .fw-rise-1, .fw-burst-1, .fw-embers-1, .fw-rise-2, .fw-burst-2, .fw-embers-2 { opacity: 0; display: none; }",
     ])
 
     style_xml = "\n\n".join(style_parts) + "\n\n    @media (prefers-reduced-motion: reduce) {\n" + "\n".join(reduced_parts) + "\n    }"
 
     # Surface-specific fade / readability glaze
     if is_home:
-        extra_fade = '<rect x="0" y="545" width="1344" height="211" fill="url(#homeBottomFade)"/>'
+        extra_fade = (
+            f'<rect x="0" y="500" width="1344" height="208" fill="url(#homeBottomFade)"/>\n'
+            f'  <rect x="0" y="707" width="1344" height="49" fill="{base_bg}"/>'
+        )
     else:
         extra_fade = '<rect x="0" y="0" width="1344" height="756" fill="url(#chatVignette)"/>'
 
     # Day clouds vs Night moon halo + stars + cool moonlight terrain glaze
     if is_dark:
-        hearth_op = "1" if is_home else "0.72"
+        hearth_op = "1" if is_home else "0.78"
         sky_fx = f"""
     <!-- 2. Cool Moonlit Terrain Glaze (pulls foreground into serene midnight tones before hearth glows) -->
     <rect x="0" y="0" width="1344" height="756" fill="url(#nightTerrainGlaze)" style="mix-blend-mode:multiply"/>
@@ -847,10 +946,9 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
       <circle cx="932" cy="154" r="105" fill="url(#moonHaloGrad)" class="moon-halo"/>
       {stars_xml}
     </g>"""
-        ffly_calm = '' if is_home else ' class="calm-hide"'
         fireflies_layer = f"""
     <!-- 6b. Faint Warm Meadow Fireflies (Dark mode) -->
-    <g id="meadow-fireflies"{ffly_calm} style="mix-blend-mode:screen">
+    <g id="meadow-fireflies"{calm_cls} style="mix-blend-mode:screen">
       {fireflies_xml}
     </g>"""
         terrain_fx = f"""
@@ -861,59 +959,62 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
     else:
         birds_layer = f"\n    <!-- 2b. Distant Flock of Tiny Birds (Light mode) -->\n    {build_distant_birds(is_home)}"
         sky_fx = f"""
-    <!-- 2. Sparse Happy Floating Clouds across the Clear Blue Sky (filter on static inner <g> for GPU caching) -->
-    <g id="day-clouds-fx" mask="url(#behindHillMask)">
+    <!-- 2. Sparse Soft Floating Clouds across the Clear Blue Sky (asymmetric multi-puff cumulus, zero feTurbulence) -->
+    <g id="day-clouds-fx" opacity="0.82">
       <g class="cloud-1">
-        <g filter="url(#happyCloud)">
-          <ellipse cx="145" cy="92" rx="145" ry="38" fill="url(#dayCloudGrad)"/>
-          <ellipse cx="205" cy="74" rx="95" ry="42" fill="url(#dayCloudGrad)"/>
-          <ellipse cx="82" cy="86" rx="85" ry="30" fill="url(#dayCloudGrad)"/>
-        </g>
+        <ellipse cx="165" cy="102" rx="140" ry="20" fill="url(#dayCloudShade)"/>
+        <ellipse cx="110" cy="90" rx="88" ry="24" fill="url(#dayCloudGrad)" opacity="0.82"/>
+        <ellipse cx="176" cy="76" rx="74" ry="36" fill="url(#dayCloudGrad)" opacity="0.92"/>
+        <ellipse cx="232" cy="84" rx="68" ry="28" fill="url(#dayCloudGrad)" opacity="0.86"/>
+        <ellipse cx="62" cy="94" rx="64" ry="18" fill="url(#dayCloudGrad)" opacity="0.68"/>
+        <ellipse cx="290" cy="96" rx="58" ry="16" fill="url(#dayCloudGrad)" opacity="0.62"/>
+        <ellipse cx="142" cy="70" rx="52" ry="26" fill="url(#dayCloudGrad)" opacity="0.78"/>
       </g>
       <g class="cloud-2">
-        <g filter="url(#happyCloud)">
-          <ellipse cx="125" cy="148" rx="125" ry="30" fill="url(#dayCloudGrad)" opacity="0.90"/>
-          <ellipse cx="178" cy="134" rx="84" ry="34" fill="url(#dayCloudGrad)" opacity="0.94"/>
-        </g>
+        <ellipse cx="152" cy="154" rx="124" ry="16" fill="url(#dayCloudShade)"/>
+        <ellipse cx="96" cy="148" rx="72" ry="18" fill="url(#dayCloudGrad)" opacity="0.74"/>
+        <ellipse cx="156" cy="136" rx="68" ry="30" fill="url(#dayCloudGrad)" opacity="0.88"/>
+        <ellipse cx="208" cy="142" rx="58" ry="22" fill="url(#dayCloudGrad)" opacity="0.82"/>
+        <ellipse cx="256" cy="150" rx="52" ry="14" fill="url(#dayCloudGrad)" opacity="0.58"/>
+        <ellipse cx="128" cy="132" rx="44" ry="20" fill="url(#dayCloudGrad)" opacity="0.72"/>
       </g>
       <g class="cloud-3">
-        <g filter="url(#happyCloud)">
-          <ellipse cx="130" cy="64" rx="110" ry="26" fill="url(#dayCloudGrad)" opacity="0.86"/>
-          <ellipse cx="182" cy="54" rx="72" ry="28" fill="url(#dayCloudGrad)" opacity="0.90"/>
-        </g>
+        <ellipse cx="148" cy="72" rx="108" ry="14" fill="url(#dayCloudShade)"/>
+        <ellipse cx="104" cy="66" rx="66" ry="18" fill="url(#dayCloudGrad)" opacity="0.72"/>
+        <ellipse cx="164" cy="56" rx="60" ry="24" fill="url(#dayCloudGrad)" opacity="0.84"/>
+        <ellipse cx="212" cy="64" rx="52" ry="16" fill="url(#dayCloudGrad)" opacity="0.68"/>
       </g>
     </g>{birds_layer}"""
-        bfly_op = "1" if is_home else "0.75"
         terrain_fx = f"""
-    <!-- 6. Very Tiny Butterflies Flitting Between Garden Flower Patches -->
-    <g id="garden-butterflies" opacity="{bfly_op}">
+    <!-- 6. Very Tiny Muted Butterflies Flitting Between Garden Flower Patches (Light mode) -->
+    <g id="garden-butterflies"{calm_cls}>
       {butterflies_xml}
     </g>"""
 
-    # Gandalf & decoupled stray fireworks (coprime 67s and 89s cycles; first pop ~10s, second ~45s)
-    if is_dark:
-        fw1 = build_firework(402, 304, 132, -51.0, "67", "#ffd86b", "#6ee7b7", "#ff8a4c", is_dark)
-        fw2 = build_firework(760, 340, 158, -38.0, "89", "#ffe082", "#f472b6", "#7dd3fc", is_dark)
-    else:
-        fw1 = build_firework(402, 304, 132, -51.0, "67", "#ea580c", "#16a34a", "#dc2626", is_dark)
-        fw2 = build_firework(760, 340, 158, -38.0, "89", "#d97706", "#db2777", "#2563eb", is_dark)
-    gandalf_calm = '' if is_home else ' class="calm-hide"'
+    # Gandalf & synced stray fireworks (tagged calm-hide in Chat so Calm Chat can hide them dynamically)
+    fw1 = build_firework(491, 309, 140, "1", is_dark, 1)
+    fw2 = build_firework(759, 337, 162, "2", is_dark, 2)
     gandalf_fx = f"""
-    <!-- 4. Gandalf's Pointy Hat Peeking Behind the Hill Crest + Occasional Stray Fireworks -->
-    <g id="gandalf-and-fireworks"{gandalf_calm} mask="url(#behindHillMask)">
+    <!-- 4. Rare Easter Egg: Gandalf's Distant Cart & Hat Peeking Behind the Hill Crest + Synced Willow Fireworks -->
+    <g id="gandalf-and-fireworks"{calm_cls} mask="url(#behindHillMask)">
       <g class="gandalf-ride">
-        <g class="hat-bob">
-          <!-- Classic pointed grey wizard hat; lower half clipped behind the hill crest -->
-          <path d="M -9 4 L -3.2 -14 L 3.8 -14 L 8 4 Z" fill="{hat_body}"/>
-          <path d="M -9 4 L -3.2 -14 L -0.4 -14 L -4.2 4 Z" fill="{hat_shadow}" opacity="0.65"/>
-          <path d="M 3.8 -14 L 8 4" fill="none" stroke="{hat_rim}" stroke-width="1.2" stroke-linecap="round" opacity="{0.68 if is_dark else 0.30}"/>
-          <!-- Slightly bent upper tip flexing along the crease in rhythm with the cart bounce -->
-          <g class="hat-flop">
-            <path d="M -3.2 -13.6 Q -1.2 -19.5 5.2 -23.0 Q 5.6 -18.5 3.8 -13.6 Z" fill="{hat_body}"/>
-            <path d="M -3.2 -13.6 Q -1.2 -19.5 5.2 -23.0 Q 1.0 -18.5 -0.4 -13.6 Z" fill="{hat_shadow}" opacity="0.55"/>
-            <path d="M 5.1 -22.8 Q 5.5 -18.4 3.8 -13.8" fill="none" stroke="{hat_rim}" stroke-width="1.2" stroke-linecap="round" opacity="{0.74 if is_dark else 0.35}"/>
+        <g transform="scale(0.5)">
+          <!-- Subtle distant cart bundle & pony silhouette along the ridge -->
+          <path d="M -22 4 L -19 -5 L -7 -6 L -4 4 Z" fill="{hat_shadow}" opacity="0.82"/>
+          <path d="M 14 4 L 17 -6 L 20 -9 L 21 -6 L 24 -3 L 22 4 Z" fill="{hat_shadow}" opacity="0.78"/>
+          <g class="hat-bob">
+            <!-- Realistic-scale distant pointed wizard hat (~11px tall at 0.5x) -->
+            <path d="M -8 4 L -3.0 -13.5 L 3.4 -13.5 L 7.5 4 Z" fill="{hat_body}"/>
+            <path d="M -8 4 L -3.0 -13.5 L -0.4 -13.5 L -3.8 4 Z" fill="{hat_shadow}" opacity="0.70"/>
+            <path d="M 3.4 -13.5 L 7.5 4" fill="none" stroke="{hat_rim}" stroke-width="0.9" stroke-linecap="round" opacity="{0.28 if is_dark else 0.18}"/>
+            <!-- Subtle flex on bent hat tip -->
+            <g class="hat-flop">
+              <path d="M -3.0 -13.2 Q -1.2 -18.8 4.8 -22.0 Q 5.2 -17.8 3.4 -13.2 Z" fill="{hat_body}"/>
+              <path d="M -3.0 -13.2 Q -1.2 -18.8 4.8 -22.0 Q 0.8 -17.8 -0.4 -13.2 Z" fill="{hat_shadow}" opacity="0.60"/>
+              <path d="M 4.7 -21.8 Q 5.1 -17.6 3.4 -13.4" fill="none" stroke="{hat_rim}" stroke-width="0.9" stroke-linecap="round" opacity="{0.30 if is_dark else 0.20}"/>
+            </g>
+            <ellipse cx="0" cy="4" rx="13" ry="2.4" fill="{hat_shadow}"/>
           </g>
-          <ellipse cx="0" cy="4" rx="14" ry="2.6" fill="{hat_shadow}"/>
         </g>
       </g>
       {fw1}

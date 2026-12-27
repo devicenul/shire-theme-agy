@@ -40,14 +40,14 @@
       <stop offset="100%" stop-color="#98c848" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="fwGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#fff4bf" stop-opacity="0.85"/>
-      <stop offset="45%" stop-color="#ffb84d" stop-opacity="0.35"/>
+      <stop offset="0%" stop-color="#fff4bf" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#ffb84d" stop-opacity="0.26"/>
       <stop offset="100%" stop-color="#ff7a24" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="chatVignette" cx="50%" cy="48%" r="74%">
-      <stop offset="0%" stop-color="#0d1514" stop-opacity="0.28"/>
-      <stop offset="72%" stop-color="#0d1514" stop-opacity="0.36"/>
-      <stop offset="100%" stop-color="#0d1514" stop-opacity="0.58"/>
+      <stop offset="0%" stop-color="#0d1514" stop-opacity="0.12"/>
+      <stop offset="72%" stop-color="#0d1514" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0d1514" stop-opacity="0.5"/>
     </radialGradient>
   </defs>
 
@@ -75,19 +75,19 @@
     .smoke-puff-b { animation: smokeDriftB 31.3s ease-out infinite; }
     .smoke-puff-c { animation: smokeDriftC 37.1s ease-out infinite; }
 
-    /* Night Moon Halo, Asymmetric Twinkling Stars and Hearth Windows */
+    /* Night Moon Halo, Calm Twinkling Stars and Hearth Windows */
     @keyframes moonBreathe {
-      0%, 100% { opacity: 0.72; transform: scale(0.97); }
-      50% { opacity: 1; transform: scale(1.05); }
+      0%, 100% { opacity: 0.85; }
+      50% { opacity: 0.97; }
     }
     @keyframes starTwinkle {
-      0%, 100% { opacity: 0.28; transform: scale(0.82); }
-      50% { opacity: 1; transform: scale(1.22); }
+      0%, 100% { opacity: 0.56; }
+      50% { opacity: 0.94; }
     }
     @keyframes starTwinkleB {
-      0%, 100% { opacity: 0.34; transform: scale(0.86); }
-      34% { opacity: 1; transform: scale(1.24); }
-      72% { opacity: 0.22; transform: scale(0.78); }
+      0%, 100% { opacity: 0.62; }
+      34% { opacity: 0.95; }
+      72% { opacity: 0.54; }
     }
     /* 3 independent organic hearth-flicker rhythms so windows never pulse in sync */
     @keyframes hearthFlickerA {
@@ -114,9 +114,9 @@
       74% { opacity: 1.00; }
       91% { opacity: 0.64; }
     }
-    .moon-halo { transform-origin: 932px 154px; animation: moonBreathe 13.7s ease-in-out infinite -4.3s; }
-    .star-twinkle { transform-box: fill-box; transform-origin: center; animation: starTwinkle 5.3s ease-in-out infinite; }
-    .star-twinkle-b { transform-box: fill-box; transform-origin: center; animation: starTwinkleB 6.1s ease-in-out infinite; }
+    .moon-halo { animation: moonBreathe 31s ease-in-out infinite -8.3s; }
+    .star-twinkle { animation: starTwinkle 9.1s ease-in-out infinite; }
+    .star-twinkle-b { animation: starTwinkleB 10.7s ease-in-out infinite; }
     .hearth-a { animation: hearthFlickerA 4.3s ease-in-out infinite; }
     .hearth-b { animation: hearthFlickerB 6.7s ease-in-out infinite; }
     .hearth-c { animation: hearthFlickerC 5.9s ease-in-out infinite; }
@@ -137,76 +137,112 @@
     .ffly-a { animation: fflyDriftA 13.7s ease-in-out infinite; }
     .ffly-b { animation: fflyDriftB 16.9s ease-in-out infinite; }
 
-    /* Gandalf's Hat Peeking and Bobbing from BEHIND the Rolling Hill Crest */
+    /* Rare Easter Egg: Gandalf's Distant Cart and Hat Peeking Behind the Far Hill Crest (168s cycle, visible ~29%) */
     @keyframes gandalfRide {
-      0% { transform: translate(332px, 323px); opacity: 0; }
-      4% { transform: translate(365px, 315px); opacity: 0.96; }
-      14% { transform: translate(448px, 307px); opacity: 0.96; }
-      25% { transform: translate(535px, 320px); opacity: 0.96; }
-      36% { transform: translate(615px, 323px); opacity: 0.96; }
-      48% { transform: translate(705px, 339px); opacity: 0.96; }
-      60% { transform: translate(792px, 342px); opacity: 0.96; }
-      72% { transform: translate(876px, 345px); opacity: 0.96; }
-      84% { transform: translate(962px, 365px); opacity: 0.96; }
-      90%, 100% { transform: translate(1010px, 386px); opacity: 0; }
+      0% { transform: translate(332px, 314px); opacity: 0; }
+      2% { transform: translate(365px, 305px); opacity: 0.92; }
+      6% { transform: translate(448px, 303px); opacity: 0.92; }
+      10% { transform: translate(535px, 313px); opacity: 0.92; }
+      14% { transform: translate(615px, 318px); opacity: 0.92; }
+      18% { transform: translate(705px, 335px); opacity: 0.92; }
+      22% { transform: translate(792px, 337px); opacity: 0.92; }
+      26% { transform: translate(876px, 342px); opacity: 0.92; }
+      29% { transform: translate(962px, 357px); opacity: 0.85; }
+      31%, 100% { transform: translate(1010px, 372px); opacity: 0; }
     }
     @keyframes hatBob {
-      0%, 100% { transform: translateY(0px) rotate(-1.4deg); }
-      17% { transform: translateY(-2.4px) rotate(1.6deg); }
-      38% { transform: translateY(-0.5px) rotate(-0.8deg); }
-      61% { transform: translateY(-2.8px) rotate(2.1deg); }
-      82% { transform: translateY(-0.8px) rotate(-1.9deg); }
+      0%, 100% { transform: translateY(0px) rotate(-0.7deg); }
+      22% { transform: translateY(-1.2px) rotate(0.9deg); }
+      48% { transform: translateY(-0.3px) rotate(-0.5deg); }
+      72% { transform: translateY(-1.4px) rotate(1.0deg); }
     }
-    /* Follow-through flop on Gandalf's slightly bent hat tip, lagged behind the cart bounce */
     @keyframes hatFlop {
-      0%, 100% { transform: rotate(-4.5deg); }
-      19% { transform: rotate(8.5deg); }
-      42% { transform: rotate(-2.5deg); }
-      64% { transform: rotate(10.5deg); }
-      84% { transform: rotate(-6.0deg); }
+      0%, 100% { transform: rotate(-2.0deg); }
+      24% { transform: rotate(3.8deg); }
+      52% { transform: rotate(-1.2deg); }
+      76% { transform: rotate(4.4deg); }
     }
-    .gandalf-ride { animation: gandalfRide 90s linear infinite -6.0s; }
-    .hat-bob { transform-box: fill-box; transform-origin: center bottom; animation: hatBob 2.13s ease-in-out infinite; }
-    .hat-flop { transform-origin: 0.2px -14px; animation: hatFlop 2.13s ease-in-out infinite -0.22s; }
+    .gandalf-ride { animation: gandalfRide 168s linear infinite -10.0s; }
+    .hat-bob { transform-box: fill-box; transform-origin: center bottom; animation: hatBob 3.1s ease-in-out infinite; }
+    .hat-flop { transform-origin: 0.2px -14px; animation: hatFlop 3.1s ease-in-out infinite -0.26s; }
 
-    /* Stray Fireworks Popping from Gandalf's Hidden Cart (coprime 67s and 89s cycles + willow droop) */
-    @keyframes fwRise67 {
-      0%, 91.5% { transform: translate(0px, 0px); opacity: 0; }
-      92.2% { transform: translate(0px, 0px); opacity: 1; }
-      94.5% { transform: translate(-8px, var(--fw-dy)); opacity: 1; }
-      95.0%, 100% { transform: translate(-8px, var(--fw-dy)); opacity: 0; }
+    /* Synced Stray Fireworks Launching from Gandalf's Cart at 8% (x=491) and 20.5% (x=759) of the 168s ride */
+    @keyframes fwRise1 {
+      0%, 7.7% { transform: translate(0px, 0px); opacity: 0; }
+      7.9% { transform: translate(0px, 0px); opacity: 0.95; }
+      8.55% { transform: translate(-8px, var(--fw-dy)); opacity: 0.95; }
+      8.75%, 100% { transform: translate(-8px, var(--fw-dy)); opacity: 0; }
     }
-    @keyframes fwBurst67 {
-      0%, 94.2% { transform: translateY(0px) scale(0.08); opacity: 0; }
-      95.2% { transform: translateY(0px) scale(0.95); opacity: 1; }
-      97.8% { transform: translateY(4px) scale(1.42); opacity: 0.76; }
-      100% { transform: translateY(10px) scale(1.70); opacity: 0; }
+    @keyframes fwBurst1 {
+      0%, 8.45% { transform: translateY(0px); opacity: 0; }
+      8.65% { transform: translateY(0px); opacity: 1; }
+      9.60% { transform: translateY(6px); opacity: 0.82; }
+      10.55%, 100% { transform: translateY(15px); opacity: 0; }
     }
-    @keyframes fwRise89 {
-      0%, 93.5% { transform: translate(0px, 0px); opacity: 0; }
-      94.1% { transform: translate(0px, 0px); opacity: 1; }
-      95.8% { transform: translate(-8px, var(--fw-dy)); opacity: 1; }
-      96.2%, 100% { transform: translate(-8px, var(--fw-dy)); opacity: 0; }
+    @keyframes fwArc1 {
+      0%, 8.45% { stroke-dashoffset: 100; }
+      9.25% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: 0; }
     }
-    @keyframes fwBurst89 {
-      0%, 95.6% { transform: translateY(0px) scale(0.08); opacity: 0; }
-      96.4% { transform: translateY(0px) scale(0.95); opacity: 1; }
-      98.3% { transform: translateY(4px) scale(1.42); opacity: 0.76; }
-      100% { transform: translateY(10px) scale(1.70); opacity: 0; }
+    @keyframes fwFlash1 {
+      0%, 8.45% { opacity: 0; }
+      8.65% { opacity: 0.90; }
+      9.15%, 100% { opacity: 0; }
     }
-    .fw-rise-67 { animation: fwRise67 67s ease-out infinite; }
-    .fw-burst-67 { transform-box: fill-box; transform-origin: center; animation: fwBurst67 67s ease-out infinite; }
-    .fw-rise-89 { animation: fwRise89 89s ease-out infinite; }
-    .fw-burst-89 { transform-box: fill-box; transform-origin: center; animation: fwBurst89 89s ease-out infinite; }
+    @keyframes fwEmbers1 {
+      0%, 8.85% { transform: translateY(0px); opacity: 0; }
+      9.20% { transform: translateY(3px); opacity: 0.92; }
+      10.20% { transform: translateY(15px); opacity: 0.45; }
+      10.95%, 100% { transform: translateY(25px); opacity: 0; }
+    }
+    @keyframes fwRise2 {
+      0%, 20.2% { transform: translate(0px, 0px); opacity: 0; }
+      20.4% { transform: translate(0px, 0px); opacity: 0.95; }
+      21.05% { transform: translate(-8px, var(--fw-dy)); opacity: 0.95; }
+      21.25%, 100% { transform: translate(-8px, var(--fw-dy)); opacity: 0; }
+    }
+    @keyframes fwBurst2 {
+      0%, 20.95% { transform: translateY(0px); opacity: 0; }
+      21.15% { transform: translateY(0px); opacity: 1; }
+      22.10% { transform: translateY(6px); opacity: 0.82; }
+      23.05%, 100% { transform: translateY(15px); opacity: 0; }
+    }
+    @keyframes fwArc2 {
+      0%, 20.95% { stroke-dashoffset: 100; }
+      21.75% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: 0; }
+    }
+    @keyframes fwFlash2 {
+      0%, 20.95% { opacity: 0; }
+      21.15% { opacity: 0.90; }
+      21.65%, 100% { opacity: 0; }
+    }
+    @keyframes fwEmbers2 {
+      0%, 21.35% { transform: translateY(0px); opacity: 0; }
+      21.70% { transform: translateY(3px); opacity: 0.92; }
+      22.70% { transform: translateY(15px); opacity: 0.45; }
+      23.45%, 100% { transform: translateY(25px); opacity: 0; }
+    }
+    .fw-rise-1 { animation: fwRise1 168s linear infinite -10.0s; }
+    .fw-burst-1 { animation: fwBurst1 168s linear infinite -10.0s; }
+    .fw-arc-1 { animation: fwArc1 168s linear infinite -10.0s; }
+    .fw-flash-1 { animation: fwFlash1 168s linear infinite -10.0s; }
+    .fw-embers-1 { animation: fwEmbers1 168s linear infinite -10.0s; }
+    .fw-rise-2 { animation: fwRise2 168s linear infinite -10.0s; }
+    .fw-burst-2 { animation: fwBurst2 168s linear infinite -10.0s; }
+    .fw-arc-2 { animation: fwArc2 168s linear infinite -10.0s; }
+    .fw-flash-2 { animation: fwFlash2 168s linear infinite -10.0s; }
+    .fw-embers-2 { animation: fwEmbers2 168s linear infinite -10.0s; }
 
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; }
       .smoke-puff-a, .smoke-puff-b, .smoke-puff-c { opacity: 0; }
+      .smoke-static { transform: translate(10px, -16px) scale(0.92); opacity: 0.50; }
       .hearth-a, .hearth-b, .hearth-c { opacity: 0.90; }
-      .star-twinkle, .star-twinkle-b { opacity: 0.8; }
+      .star-twinkle, .star-twinkle-b { opacity: 0.78; }
       .ffly-a, .ffly-b { opacity: 0.35; }
-      .gandalf-ride { transform: translate(448px, 307px); opacity: 0.92; }
-      .fw-rise-67, .fw-burst-67, .fw-rise-89, .fw-burst-89 { opacity: 0; }
+      .gandalf-ride { opacity: 0; display: none; }
+      .fw-rise-1, .fw-burst-1, .fw-embers-1, .fw-rise-2, .fw-burst-2, .fw-embers-2 { opacity: 0; display: none; }
     }
   </style>
 
@@ -223,98 +259,137 @@
     <!-- 3. Cloudless Starlit Sky: Moon Halo & Twinkling Stars -->
     <g id="night-sky-fx" style="mix-blend-mode:screen">
       <circle cx="932" cy="154" r="105" fill="url(#moonHaloGrad)" class="moon-halo"/>
-      <circle cx="58" cy="42" r="1.2" fill="#eef5ff" class="star-twinkle" style="animation-duration:4.3s;animation-delay:-0.5s"/>
-      <circle cx="186" cy="34" r="1.3" fill="#eef5ff" class="star-twinkle-b" style="animation-duration:6.2s;animation-delay:-4.0s"/>
-      <circle cx="305" cy="62" r="1.1" fill="#eef5ff" class="star-twinkle" style="animation-duration:7.1s;animation-delay:-3.2s"/>
-      <circle cx="422" cy="95" r="1.0" fill="#eef5ff" class="star-twinkle-b" style="animation-duration:6.5s;animation-delay:-5.1s"/>
-      <circle cx="534" cy="148" r="0.9" fill="#eef5ff" class="star-twinkle" style="animation-duration:5.9s;animation-delay:-1.1s"/>
-      <circle cx="642" cy="108" r="1.0" fill="#eef5ff" class="star-twinkle-b" style="animation-duration:4.5s;animation-delay:-2.0s"/>
-      <circle cx="752" cy="26" r="1.2" fill="#eef5ff" class="star-twinkle" style="animation-duration:5.1s;animation-delay:-1.8s"/>
-      <circle cx="846" cy="78" r="1.1" fill="#eef5ff" class="star-twinkle-b" style="animation-duration:4.8s;animation-delay:-0.3s"/>
-      <circle cx="1094" cy="112" r="1.0" fill="#eef5ff" class="star-twinkle" style="animation-duration:6.7s;animation-delay:-4.2s"/>
-      <circle cx="1204" cy="88" r="1.1" fill="#eef5ff" class="star-twinkle-b" style="animation-duration:7.0s;animation-delay:-5.5s"/>
-      <circle cx="1308" cy="128" r="0.9" fill="#eef5ff" class="star-twinkle" style="animation-duration:6.3s;animation-delay:-3.1s"/>
-      <circle cx="218" cy="186" r="1.0" fill="#eef5ff" class="star-twinkle-b" style="animation-duration:6.4s;animation-delay:-4.5s"/>
-      <circle cx="556" cy="214" r="0.85" fill="#eef5ff" class="star-twinkle" style="animation-duration:6.9s;animation-delay:-3.7s"/>
-      <circle cx="1012" cy="206" r="0.9" fill="#eef5ff" class="star-twinkle-b" style="animation-duration:5.4s;animation-delay:-2.8s"/>
-      <circle cx="1288" cy="224" r="0.85" fill="#eef5ff" class="star-twinkle" style="animation-duration:4.9s;animation-delay:-1.5s"/>
+      <circle cx="58" cy="42" r="1.2" fill="#eef5ff" class="star-twinkle" style="animation-duration:7.3s;animation-delay:-0.5s"/>
+      <circle cx="186" cy="34" r="1.3" fill="#eef5ff" class="star-twinkle-b" style="animation-duration:10.9s;animation-delay:-4.0s"/>
+      <circle cx="305" cy="62" r="1.1" fill="#eef5ff" class="star-twinkle" style="animation-duration:12.1s;animation-delay:-3.2s"/>
+      <circle cx="422" cy="95" r="1.0" fill="#eef5ff" class="star-twinkle-b" style="animation-duration:11.3s;animation-delay:-5.1s"/>
+      <circle cx="534" cy="148" r="0.9" fill="#eef5ff" class="star-twinkle" style="animation-duration:10.3s;animation-delay:-1.1s"/>
+      <circle cx="642" cy="108" r="1.0" fill="#eef5ff" class="star-twinkle-b" style="animation-duration:7.7s;animation-delay:-2.0s"/>
+      <circle cx="752" cy="26" r="1.2" fill="#eef5ff" class="star-twinkle" style="animation-duration:8.9s;animation-delay:-1.8s"/>
+      <circle cx="846" cy="78" r="1.1" fill="#eef5ff" class="star-twinkle-b" style="animation-duration:8.1s;animation-delay:-0.3s"/>
+      <circle cx="1094" cy="112" r="1.0" fill="#eef5ff" class="star-twinkle" style="animation-duration:11.5s;animation-delay:-4.2s"/>
+      <circle cx="1204" cy="88" r="1.1" fill="#eef5ff" class="star-twinkle-b" style="animation-duration:12.3s;animation-delay:-5.5s"/>
+      <circle cx="1308" cy="128" r="0.9" fill="#eef5ff" class="star-twinkle" style="animation-duration:10.7s;animation-delay:-3.1s"/>
+      <circle cx="218" cy="186" r="1.0" fill="#eef5ff" class="star-twinkle-b" style="animation-duration:11.1s;animation-delay:-4.5s"/>
+      <circle cx="556" cy="214" r="0.85" fill="#eef5ff" class="star-twinkle" style="animation-duration:11.9s;animation-delay:-3.7s"/>
+      <circle cx="1012" cy="206" r="0.9" fill="#eef5ff" class="star-twinkle-b" style="animation-duration:9.3s;animation-delay:-2.8s"/>
+      <circle cx="1288" cy="224" r="0.85" fill="#eef5ff" class="star-twinkle" style="animation-duration:8.3s;animation-delay:-1.5s"/>
     </g>
-    <!-- 4. Gandalf's Pointy Hat Peeking Behind the Hill Crest + Occasional Stray Fireworks -->
+    <!-- 4. Rare Easter Egg: Gandalf's Distant Cart & Hat Peeking Behind the Hill Crest + Synced Willow Fireworks -->
     <g id="gandalf-and-fireworks" class="calm-hide" mask="url(#behindHillMask)">
       <g class="gandalf-ride">
-        <g class="hat-bob">
-          <!-- Classic pointed grey wizard hat; lower half clipped behind the hill crest -->
-          <path d="M -9 4 L -3.2 -14 L 3.8 -14 L 8 4 Z" fill="#637286"/>
-          <path d="M -9 4 L -3.2 -14 L -0.4 -14 L -4.2 4 Z" fill="#445163" opacity="0.65"/>
-          <path d="M 3.8 -14 L 8 4" fill="none" stroke="#a8c0dc" stroke-width="1.2" stroke-linecap="round" opacity="0.68"/>
-          <!-- Slightly bent upper tip flexing along the crease in rhythm with the cart bounce -->
-          <g class="hat-flop">
-            <path d="M -3.2 -13.6 Q -1.2 -19.5 5.2 -23.0 Q 5.6 -18.5 3.8 -13.6 Z" fill="#637286"/>
-            <path d="M -3.2 -13.6 Q -1.2 -19.5 5.2 -23.0 Q 1.0 -18.5 -0.4 -13.6 Z" fill="#445163" opacity="0.55"/>
-            <path d="M 5.1 -22.8 Q 5.5 -18.4 3.8 -13.8" fill="none" stroke="#a8c0dc" stroke-width="1.2" stroke-linecap="round" opacity="0.74"/>
-          </g>
-          <ellipse cx="0" cy="4" rx="14" ry="2.6" fill="#445163"/>
-        </g>
-      </g>
-      
-      <g opacity="0.96" style="mix-blend-mode:screen">
-        <!-- Ascending spark streak from Gandalf's cart behind the hill -->
-        <g transform="translate(402,304)">
-          <g class="fw-rise-67" style="animation-delay:-51.0s;--fw-dy:-172px">
-            <line x1="0" y1="0" x2="-3" y2="16" stroke="#ffd86b" stroke-width="1.8" stroke-linecap="round"/>
-            <circle cx="0" cy="0" r="2.2" fill="#fff7d6"/>
-          </g>
-        </g>
-        <!-- Sky burst of curved spark trails -->
-        <g transform="translate(394,132)">
-          <g class="fw-burst-67" style="animation-delay:-51.0s">
-            <circle cx="0" cy="0" r="28" fill="url(#fwGlow)"/>
-            <g filter="url(#blurTight)">
-              <path d="M 0 0 Q 2 -16 4 -24" fill="none" stroke="#ffd86b" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1.5 3.2" opacity="0.88"/><circle cx="4" cy="-24" r="1.55" fill="#ffd86b"/><circle cx="2" cy="-16" r="1.0" fill="#fffbe6" opacity="0.88"/>
-          <path d="M 0 0 Q 12 -15 20 -14" fill="none" stroke="#6ee7b7" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1.5 3.2" opacity="0.88"/><circle cx="20" cy="-14" r="1.55" fill="#6ee7b7"/><circle cx="12" cy="-15" r="1.0" fill="#fffbe6" opacity="0.88"/>
-          <path d="M 0 0 Q 18 -6 26 2" fill="none" stroke="#ff8a4c" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1.5 3.2" opacity="0.88"/><circle cx="26" cy="2" r="1.55" fill="#ff8a4c"/><circle cx="18" cy="-6" r="1.0" fill="#fffbe6" opacity="0.88"/>
-          <path d="M 0 0 Q 16 6 22 18" fill="none" stroke="#ffd86b" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1.5 3.2" opacity="0.88"/><circle cx="22" cy="18" r="1.55" fill="#ffd86b"/><circle cx="16" cy="6" r="1.0" fill="#fffbe6" opacity="0.88"/>
-          <path d="M 0 0 Q 6 12 9 25" fill="none" stroke="#6ee7b7" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1.5 3.2" opacity="0.88"/><circle cx="9" cy="25" r="1.55" fill="#6ee7b7"/><circle cx="6" cy="12" r="1.0" fill="#fffbe6" opacity="0.88"/>
-          <path d="M 0 0 Q -6 12 -11 24" fill="none" stroke="#ff8a4c" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1.5 3.2" opacity="0.88"/><circle cx="-11" cy="24" r="1.55" fill="#ff8a4c"/><circle cx="-6" cy="12" r="1.0" fill="#fffbe6" opacity="0.88"/>
-          <path d="M 0 0 Q -16 5 -24 15" fill="none" stroke="#ffd86b" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1.5 3.2" opacity="0.88"/><circle cx="-24" cy="15" r="1.55" fill="#ffd86b"/><circle cx="-16" cy="5" r="1.0" fill="#fffbe6" opacity="0.88"/>
-          <path d="M 0 0 Q -18 -7 -25 -2" fill="none" stroke="#6ee7b7" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1.5 3.2" opacity="0.88"/><circle cx="-25" cy="-2" r="1.55" fill="#6ee7b7"/><circle cx="-18" cy="-7" r="1.0" fill="#fffbe6" opacity="0.88"/>
-          <path d="M 0 0 Q -11 -15 -18 -16" fill="none" stroke="#ff8a4c" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1.5 3.2" opacity="0.88"/><circle cx="-18" cy="-16" r="1.55" fill="#ff8a4c"/><circle cx="-11" cy="-15" r="1.0" fill="#fffbe6" opacity="0.88"/>
-          <path d="M 0 0 Q -3 -15 -6 -22" fill="none" stroke="#fff8d6" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1.5 3.2" opacity="0.88"/><circle cx="-6" cy="-22" r="1.55" fill="#fff8d6"/><circle cx="-3" cy="-15" r="1.0" fill="#fffbe6" opacity="0.88"/>
-          <path d="M 0 0 Q 9 -8 14 -4" fill="none" stroke="#fff8d6" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1.5 3.2" opacity="0.88"/><circle cx="14" cy="-4" r="1.55" fill="#fff8d6"/><circle cx="9" cy="-8" r="1.0" fill="#fffbe6" opacity="0.88"/>
-          <path d="M 0 0 Q -9 -6 -15 2" fill="none" stroke="#fff8d6" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1.5 3.2" opacity="0.88"/><circle cx="-15" cy="2" r="1.55" fill="#fff8d6"/><circle cx="-9" cy="-6" r="1.0" fill="#fffbe6" opacity="0.88"/>
+        <g transform="scale(0.5)">
+          <!-- Subtle distant cart bundle & pony silhouette along the ridge -->
+          <path d="M -22 4 L -19 -5 L -7 -6 L -4 4 Z" fill="#131922" opacity="0.82"/>
+          <path d="M 14 4 L 17 -6 L 20 -9 L 21 -6 L 24 -3 L 22 4 Z" fill="#131922" opacity="0.78"/>
+          <g class="hat-bob">
+            <!-- Realistic-scale distant pointed wizard hat (~11px tall at 0.5x) -->
+            <path d="M -8 4 L -3.0 -13.5 L 3.4 -13.5 L 7.5 4 Z" fill="#1b232e"/>
+            <path d="M -8 4 L -3.0 -13.5 L -0.4 -13.5 L -3.8 4 Z" fill="#131922" opacity="0.70"/>
+            <path d="M 3.4 -13.5 L 7.5 4" fill="none" stroke="#8fa8c8" stroke-width="0.9" stroke-linecap="round" opacity="0.28"/>
+            <!-- Subtle flex on bent hat tip -->
+            <g class="hat-flop">
+              <path d="M -3.0 -13.2 Q -1.2 -18.8 4.8 -22.0 Q 5.2 -17.8 3.4 -13.2 Z" fill="#1b232e"/>
+              <path d="M -3.0 -13.2 Q -1.2 -18.8 4.8 -22.0 Q 0.8 -17.8 -0.4 -13.2 Z" fill="#131922" opacity="0.60"/>
+              <path d="M 4.7 -21.8 Q 5.1 -17.6 3.4 -13.4" fill="none" stroke="#8fa8c8" stroke-width="0.9" stroke-linecap="round" opacity="0.3"/>
             </g>
-            <circle cx="0" cy="0" r="3.4" fill="#fffbe6" filter="url(#blurTight)"/>
+            <ellipse cx="0" cy="4" rx="13" ry="2.4" fill="#131922"/>
           </g>
         </g>
       </g>
       
-      <g opacity="0.96" style="mix-blend-mode:screen">
+      <g opacity="0.94" style="mix-blend-mode:screen">
         <!-- Ascending spark streak from Gandalf's cart behind the hill -->
-        <g transform="translate(760,340)">
-          <g class="fw-rise-89" style="animation-delay:-38.0s;--fw-dy:-182px">
-            <line x1="0" y1="0" x2="-3" y2="16" stroke="#ffd86b" stroke-width="1.8" stroke-linecap="round"/>
-            <circle cx="0" cy="0" r="2.2" fill="#fff7d6"/>
+        <g transform="translate(491,309)">
+          <g class="fw-rise-1" style="--fw-dy:-169px">
+            <line x1="0" y1="0" x2="0.8" y2="16" stroke="#ffd86b" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="0" cy="0" r="1.8" fill="#fff7d6"/>
           </g>
         </g>
-        <!-- Sky burst of curved spark trails -->
-        <g transform="translate(752,158)">
-          <g class="fw-burst-89" style="animation-delay:-38.0s">
-            <circle cx="0" cy="0" r="28" fill="url(#fwGlow)"/>
-            <g filter="url(#blurTight)">
-              <path d="M 0 0 Q 2 -16 4 -24" fill="none" stroke="#ffe082" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1.5 3.2" opacity="0.88"/><circle cx="4" cy="-24" r="1.55" fill="#ffe082"/><circle cx="2" cy="-16" r="1.0" fill="#fffbe6" opacity="0.88"/>
-          <path d="M 0 0 Q 12 -15 20 -14" fill="none" stroke="#f472b6" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1.5 3.2" opacity="0.88"/><circle cx="20" cy="-14" r="1.55" fill="#f472b6"/><circle cx="12" cy="-15" r="1.0" fill="#fffbe6" opacity="0.88"/>
-          <path d="M 0 0 Q 18 -6 26 2" fill="none" stroke="#7dd3fc" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1.5 3.2" opacity="0.88"/><circle cx="26" cy="2" r="1.55" fill="#7dd3fc"/><circle cx="18" cy="-6" r="1.0" fill="#fffbe6" opacity="0.88"/>
-          <path d="M 0 0 Q 16 6 22 18" fill="none" stroke="#ffe082" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1.5 3.2" opacity="0.88"/><circle cx="22" cy="18" r="1.55" fill="#ffe082"/><circle cx="16" cy="6" r="1.0" fill="#fffbe6" opacity="0.88"/>
-          <path d="M 0 0 Q 6 12 9 25" fill="none" stroke="#f472b6" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1.5 3.2" opacity="0.88"/><circle cx="9" cy="25" r="1.55" fill="#f472b6"/><circle cx="6" cy="12" r="1.0" fill="#fffbe6" opacity="0.88"/>
-          <path d="M 0 0 Q -6 12 -11 24" fill="none" stroke="#7dd3fc" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1.5 3.2" opacity="0.88"/><circle cx="-11" cy="24" r="1.55" fill="#7dd3fc"/><circle cx="-6" cy="12" r="1.0" fill="#fffbe6" opacity="0.88"/>
-          <path d="M 0 0 Q -16 5 -24 15" fill="none" stroke="#ffe082" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1.5 3.2" opacity="0.88"/><circle cx="-24" cy="15" r="1.55" fill="#ffe082"/><circle cx="-16" cy="5" r="1.0" fill="#fffbe6" opacity="0.88"/>
-          <path d="M 0 0 Q -18 -7 -25 -2" fill="none" stroke="#f472b6" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1.5 3.2" opacity="0.88"/><circle cx="-25" cy="-2" r="1.55" fill="#f472b6"/><circle cx="-18" cy="-7" r="1.0" fill="#fffbe6" opacity="0.88"/>
-          <path d="M 0 0 Q -11 -15 -18 -16" fill="none" stroke="#7dd3fc" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1.5 3.2" opacity="0.88"/><circle cx="-18" cy="-16" r="1.55" fill="#7dd3fc"/><circle cx="-11" cy="-15" r="1.0" fill="#fffbe6" opacity="0.88"/>
-          <path d="M 0 0 Q -3 -15 -6 -22" fill="none" stroke="#fff8d6" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1.5 3.2" opacity="0.88"/><circle cx="-6" cy="-22" r="1.55" fill="#fff8d6"/><circle cx="-3" cy="-15" r="1.0" fill="#fffbe6" opacity="0.88"/>
-          <path d="M 0 0 Q 9 -8 14 -4" fill="none" stroke="#fff8d6" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1.5 3.2" opacity="0.88"/><circle cx="14" cy="-4" r="1.55" fill="#fff8d6"/><circle cx="9" cy="-8" r="1.0" fill="#fffbe6" opacity="0.88"/>
-          <path d="M 0 0 Q -9 -6 -15 2" fill="none" stroke="#fff8d6" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="1.5 3.2" opacity="0.88"/><circle cx="-15" cy="2" r="1.55" fill="#fff8d6"/><circle cx="-9" cy="-6" r="1.0" fill="#fffbe6" opacity="0.88"/>
-            </g>
-            <circle cx="0" cy="0" r="3.4" fill="#fffbe6" filter="url(#blurTight)"/>
+        <!-- Sky burst of asymmetric drooping willow arcs + falling embers -->
+        <g transform="translate(483,140)">
+          <g class="fw-burst-1">
+            <circle cx="0" cy="0" r="24" fill="url(#fwGlow)" class="fw-flash-1"/>
+            <path d="M 0 0 Q 22 -26 48 8" pathLength="100" fill="none" stroke="#ffd86b" stroke-width="1.10" stroke-linecap="round" stroke-dasharray="100" stroke-opacity="0.78" class="fw-arc-1"/>
+            <path d="M 0 0 Q -24 -24 -52 12" pathLength="100" fill="none" stroke="#fff4d0" stroke-width="1.05" stroke-linecap="round" stroke-dasharray="100" stroke-opacity="0.78" class="fw-arc-1"/>
+            <path d="M 0 0 Q 32 -14 62 22" pathLength="100" fill="none" stroke="#ff9c4a" stroke-width="0.95" stroke-linecap="round" stroke-dasharray="100" stroke-opacity="0.78" class="fw-arc-1"/>
+            <path d="M 0 0 Q -30 -10 -56 24" pathLength="100" fill="none" stroke="#ffd86b" stroke-width="0.95" stroke-linecap="round" stroke-dasharray="100" stroke-opacity="0.78" class="fw-arc-1"/>
+            <path d="M 0 0 Q 12 -28 28 -6" pathLength="100" fill="none" stroke="#fff4d0" stroke-width="0.90" stroke-linecap="round" stroke-dasharray="100" stroke-opacity="0.78" class="fw-arc-1"/>
+            <path d="M 0 0 Q -14 -26 -30 -2" pathLength="100" fill="none" stroke="#ff7847" stroke-width="0.90" stroke-linecap="round" stroke-dasharray="100" stroke-opacity="0.78" class="fw-arc-1"/>
+            <path d="M 0 0 Q 18 -4 34 30" pathLength="100" fill="none" stroke="#ff9c4a" stroke-width="0.85" stroke-linecap="round" stroke-dasharray="100" stroke-opacity="0.78" class="fw-arc-1"/>
+            <path d="M 0 0 Q -16 -4 -30 28" pathLength="100" fill="none" stroke="#ffd86b" stroke-width="0.85" stroke-linecap="round" stroke-dasharray="100" stroke-opacity="0.78" class="fw-arc-1"/>
+          </g>
+          <g class="fw-embers-1">
+            <circle cx="48" cy="8" r="3.6" fill="#ffd86b" opacity="0.30"/><circle cx="48" cy="8" r="1.45" fill="#fff4d0"/>
+            <circle cx="25.4" cy="-10.4" r="0.85" fill="#ffd86b" opacity="0.65"/>
+            <circle cx="37.8" cy="-3.2" r="1.05" fill="#ffd86b" opacity="0.82"/>
+            <circle cx="-52" cy="12" r="3.6" fill="#fff4d0" opacity="0.30"/><circle cx="-52" cy="12" r="1.45" fill="#fff4d0"/>
+            <circle cx="-27.6" cy="-8.2" r="0.85" fill="#ffd86b" opacity="0.65"/>
+            <circle cx="-41.0" cy="0.0" r="1.05" fill="#ffd86b" opacity="0.82"/>
+            <circle cx="62" cy="22" r="3.6" fill="#ff9c4a" opacity="0.30"/><circle cx="62" cy="22" r="1.45" fill="#fff4d0"/>
+            <circle cx="34.6" cy="-0.3" r="0.85" fill="#ffd86b" opacity="0.65"/>
+            <circle cx="49.9" cy="9.6" r="1.05" fill="#ffd86b" opacity="0.82"/>
+            <circle cx="-56" cy="24" r="3.6" fill="#ffd86b" opacity="0.30"/><circle cx="-56" cy="24" r="1.45" fill="#fff4d0"/>
+            <circle cx="-31.8" cy="2.3" r="0.85" fill="#ffd86b" opacity="0.65"/>
+            <circle cx="-45.4" cy="12.2" r="1.05" fill="#ffd86b" opacity="0.82"/>
+            <circle cx="28" cy="-6" r="3.6" fill="#fff4d0" opacity="0.30"/><circle cx="28" cy="-6" r="1.45" fill="#fff4d0"/>
+            <circle cx="14.4" cy="-15.7" r="0.85" fill="#ffd86b" opacity="0.65"/>
+            <circle cx="21.8" cy="-12.8" r="1.05" fill="#ffd86b" opacity="0.82"/>
+            <circle cx="-30" cy="-2" r="3.6" fill="#ff7847" opacity="0.30"/><circle cx="-30" cy="-2" r="1.45" fill="#fff4d0"/>
+            <circle cx="-16.0" cy="-13.5" r="0.85" fill="#ffd86b" opacity="0.65"/>
+            <circle cx="-23.7" cy="-9.6" r="1.05" fill="#ffd86b" opacity="0.82"/>
+            <circle cx="34" cy="30" r="3.6" fill="#ff9c4a" opacity="0.30"/><circle cx="34" cy="30" r="1.45" fill="#fff4d0"/>
+            <circle cx="19.2" cy="7.1" r="0.85" fill="#ffd86b" opacity="0.65"/>
+            <circle cx="27.5" cy="17.9" r="1.05" fill="#ffd86b" opacity="0.82"/>
+            <circle cx="-30" cy="28" r="3.6" fill="#ffd86b" opacity="0.30"/><circle cx="-30" cy="28" r="1.45" fill="#fff4d0"/>
+            <circle cx="-17.0" cy="6.5" r="0.85" fill="#ffd86b" opacity="0.65"/>
+            <circle cx="-24.3" cy="16.6" r="1.05" fill="#ffd86b" opacity="0.82"/>
+          </g>
+        </g>
+      </g>
+      
+      <g opacity="0.94" style="mix-blend-mode:screen">
+        <!-- Ascending spark streak from Gandalf's cart behind the hill -->
+        <g transform="translate(759,337)">
+          <g class="fw-rise-2" style="--fw-dy:-175px">
+            <line x1="0" y1="0" x2="0.8" y2="16" stroke="#ffd86b" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="0" cy="0" r="1.8" fill="#fff7d6"/>
+          </g>
+        </g>
+        <!-- Sky burst of asymmetric drooping willow arcs + falling embers -->
+        <g transform="translate(751,162)">
+          <g class="fw-burst-2">
+            <circle cx="0" cy="0" r="24" fill="url(#fwGlow)" class="fw-flash-2"/>
+            <path d="M 0 0 Q -22 -28 -50 10" pathLength="100" fill="none" stroke="#ffd86b" stroke-width="1.10" stroke-linecap="round" stroke-dasharray="100" stroke-opacity="0.78" class="fw-arc-2"/>
+            <path d="M 0 0 Q 26 -22 54 14" pathLength="100" fill="none" stroke="#fff4d0" stroke-width="1.05" stroke-linecap="round" stroke-dasharray="100" stroke-opacity="0.78" class="fw-arc-2"/>
+            <path d="M 0 0 Q -32 -12 -60 20" pathLength="100" fill="none" stroke="#ff9c4a" stroke-width="0.95" stroke-linecap="round" stroke-dasharray="100" stroke-opacity="0.78" class="fw-arc-2"/>
+            <path d="M 0 0 Q 28 -8 54 26" pathLength="100" fill="none" stroke="#ffd86b" stroke-width="0.95" stroke-linecap="round" stroke-dasharray="100" stroke-opacity="0.78" class="fw-arc-2"/>
+            <path d="M 0 0 Q -12 -26 -26 -4" pathLength="100" fill="none" stroke="#fff4d0" stroke-width="0.90" stroke-linecap="round" stroke-dasharray="100" stroke-opacity="0.78" class="fw-arc-2"/>
+            <path d="M 0 0 Q 16 -26 32 0" pathLength="100" fill="none" stroke="#ff7847" stroke-width="0.90" stroke-linecap="round" stroke-dasharray="100" stroke-opacity="0.78" class="fw-arc-2"/>
+            <path d="M 0 0 Q -18 -4 -32 28" pathLength="100" fill="none" stroke="#ff9c4a" stroke-width="0.85" stroke-linecap="round" stroke-dasharray="100" stroke-opacity="0.78" class="fw-arc-2"/>
+          </g>
+          <g class="fw-embers-2">
+            <circle cx="-50" cy="10" r="3.6" fill="#ffd86b" opacity="0.30"/><circle cx="-50" cy="10" r="1.45" fill="#fff4d0"/>
+            <circle cx="-26.0" cy="-10.8" r="0.85" fill="#ffd86b" opacity="0.65"/>
+            <circle cx="-39.0" cy="-2.6" r="1.05" fill="#ffd86b" opacity="0.82"/>
+            <circle cx="54" cy="14" r="3.6" fill="#fff4d0" opacity="0.30"/><circle cx="54" cy="14" r="1.45" fill="#fff4d0"/>
+            <circle cx="29.2" cy="-6.7" r="0.85" fill="#ffd86b" opacity="0.65"/>
+            <circle cx="42.9" cy="1.9" r="1.05" fill="#ffd86b" opacity="0.82"/>
+            <circle cx="-60" cy="20" r="3.6" fill="#ff9c4a" opacity="0.30"/><circle cx="-60" cy="20" r="1.45" fill="#fff4d0"/>
+            <circle cx="-34.0" cy="0.1" r="0.85" fill="#ffd86b" opacity="0.65"/>
+            <circle cx="-48.6" cy="9.0" r="1.05" fill="#ffd86b" opacity="0.82"/>
+            <circle cx="54" cy="26" r="3.6" fill="#ffd86b" opacity="0.30"/><circle cx="54" cy="26" r="1.45" fill="#fff4d0"/>
+            <circle cx="30.2" cy="3.9" r="0.85" fill="#ffd86b" opacity="0.65"/>
+            <circle cx="43.5" cy="14.1" r="1.05" fill="#ffd86b" opacity="0.82"/>
+            <circle cx="-26" cy="-4" r="3.6" fill="#fff4d0" opacity="0.30"/><circle cx="-26" cy="-4" r="1.45" fill="#fff4d0"/>
+            <circle cx="-13.8" cy="-14.1" r="0.85" fill="#ffd86b" opacity="0.65"/>
+            <circle cx="-20.5" cy="-10.9" r="1.05" fill="#ffd86b" opacity="0.82"/>
+            <circle cx="32" cy="0" r="3.6" fill="#ff7847" opacity="0.30"/><circle cx="32" cy="0" r="1.45" fill="#fff4d0"/>
+            <circle cx="17.6" cy="-12.9" r="0.85" fill="#ffd86b" opacity="0.65"/>
+            <circle cx="25.6" cy="-8.3" r="1.05" fill="#ffd86b" opacity="0.82"/>
+            <circle cx="-32" cy="28" r="3.6" fill="#ff9c4a" opacity="0.30"/><circle cx="-32" cy="28" r="1.45" fill="#fff4d0"/>
+            <circle cx="-18.6" cy="6.5" r="0.85" fill="#ffd86b" opacity="0.65"/>
+            <circle cx="-26.2" cy="16.6" r="1.05" fill="#ffd86b" opacity="0.82"/>
           </g>
         </g>
       </g>
@@ -322,15 +397,15 @@
 
     <!-- 5. Occasional Chimney Smoke Puffs -->
     <g id="chimney-smoke">
-      <g transform="translate(38,358) scale(1.05)" opacity="0.32" filter="url(#smokeBlur)"><circle cx="0" cy="0" r="5.2" fill="#bcccd9" class="smoke-puff-a" style="animation-duration:23.9s;animation-delay:-2.30s"/><circle cx="0" cy="0" r="6.5" fill="#bcccd9" class="smoke-puff-a" style="animation-duration:23.9s;animation-delay:-3.65s"/></g>
-      <g transform="translate(432,392) scale(0.78)" opacity="0.32" filter="url(#smokeBlur)"><circle cx="0" cy="0" r="5.2" fill="#bcccd9" class="smoke-puff-b" style="animation-duration:31.3s;animation-delay:-14.70s"/></g>
-      <g transform="translate(576,412) scale(0.64)" opacity="0.32" filter="url(#smokeBlur)"><circle cx="0" cy="0" r="5.2" fill="#bcccd9" class="smoke-puff-c" style="animation-duration:37.1s;animation-delay:-26.50s"/></g>
-      <g transform="translate(934,456) scale(0.72)" opacity="0.32" filter="url(#smokeBlur)"><circle cx="0" cy="0" r="5.2" fill="#bcccd9" class="smoke-puff-b" style="animation-duration:29.7s;animation-delay:-8.40s"/><circle cx="0" cy="0" r="6.5" fill="#bcccd9" class="smoke-puff-b" style="animation-duration:29.7s;animation-delay:-9.75s"/></g>
-      <g transform="translate(1054,438) scale(1.15)" opacity="0.32" filter="url(#smokeBlur)"><circle cx="0" cy="0" r="5.2" fill="#bcccd9" class="smoke-puff-a" style="animation-duration:19.3s;animation-delay:-11.90s"/><circle cx="0" cy="0" r="6.5" fill="#bcccd9" class="smoke-puff-a" style="animation-duration:19.3s;animation-delay:-13.60s"/></g>
+      <g transform="translate(38,358) scale(1.05)" opacity="0.34" filter="url(#smokeBlur)"><circle cx="0" cy="0" r="5.2" fill="#bcccd9" class="smoke-puff-a smoke-static" style="animation-duration:23.9s;animation-delay:-2.30s"/><circle cx="0" cy="0" r="6.5" fill="#bcccd9" class="smoke-puff-a" style="animation-duration:23.9s;animation-delay:-3.65s"/></g>
+      <g transform="translate(432,392) scale(0.78)" opacity="0.34" filter="url(#smokeBlur)"><circle cx="0" cy="0" r="5.2" fill="#bcccd9" class="smoke-puff-b smoke-static" style="animation-duration:31.3s;animation-delay:-14.70s"/><circle cx="0" cy="0" r="6.5" fill="#bcccd9" class="smoke-puff-b" style="animation-duration:31.3s;animation-delay:-16.40s"/></g>
+      <g transform="translate(576,412) scale(0.64)" opacity="0.34" filter="url(#smokeBlur)"><circle cx="0" cy="0" r="5.2" fill="#bcccd9" class="smoke-puff-c smoke-static" style="animation-duration:37.1s;animation-delay:-26.50s"/><circle cx="0" cy="0" r="6.5" fill="#bcccd9" class="smoke-puff-c" style="animation-duration:37.1s;animation-delay:-28.55s"/></g>
+      <g transform="translate(934,456) scale(0.72)" opacity="0.34" filter="url(#smokeBlur)"><circle cx="0" cy="0" r="5.2" fill="#bcccd9" class="smoke-puff-b smoke-static" style="animation-duration:29.7s;animation-delay:-8.40s"/><circle cx="0" cy="0" r="6.5" fill="#bcccd9" class="smoke-puff-b" style="animation-duration:29.7s;animation-delay:-9.75s"/></g>
+      <g transform="translate(1054,438) scale(1.15)" opacity="0.34" filter="url(#smokeBlur)"><circle cx="0" cy="0" r="5.2" fill="#bcccd9" class="smoke-puff-a smoke-static" style="animation-duration:19.3s;animation-delay:-11.90s"/><circle cx="0" cy="0" r="6.5" fill="#bcccd9" class="smoke-puff-a" style="animation-duration:19.3s;animation-delay:-13.60s"/></g>
     </g>
     
     <!-- 6. Warm Flickering Fireplace Glow in Hobbit Windows -->
-    <g id="hearth-windows" opacity="0.72" style="mix-blend-mode:screen">
+    <g id="hearth-windows" opacity="0.78" style="mix-blend-mode:screen">
       <g class="hearth-a" style="animation-duration:4.3s;animation-delay:-0.7s"><circle cx="110" cy="456" r="28" fill="url(#hearthHalo)"/><circle cx="110" cy="456" r="8.5" fill="url(#hearthCore)" filter="url(#blurTight)"/></g>
       <g class="hearth-b" style="animation-duration:6.7s;animation-delay:-4.1s"><circle cx="206" cy="456" r="28" fill="url(#hearthHalo)"/><circle cx="206" cy="456" r="8.5" fill="url(#hearthCore)" filter="url(#blurTight)"/></g>
       <g class="hearth-c" style="animation-duration:5.9s;animation-delay:-2.3s"><circle cx="356" cy="460" r="22" fill="url(#hearthHalo)"/><circle cx="356" cy="460" r="7.0" fill="url(#hearthCore)" filter="url(#blurTight)"/></g>
